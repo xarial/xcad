@@ -161,12 +161,12 @@ namespace Xarial.XCad.SolidWorks.Sketch
         {
             const int DIR_CLOCKWICE = -1;
 
-            if (Start == null)
+            if (!m_Creator.CachedProperties.Has<Point>(nameof(Start)))
             {
                 throw new NullReferenceException("Start point coordinate is not specified");
             }
 
-            if (End == null)
+            if (!m_Creator.CachedProperties.Has<Point>(nameof(End)))
             {
                 throw new NullReferenceException("End point coordinate is not specified");
             }

@@ -31,6 +31,37 @@ body {
     background: #fff;
 }
 
+.demo-model {
+    position: fixed;
+    top: 1rem;
+    right: 1rem;
+    z-index: 1001;
+    width: 11rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    padding: 0.75rem;
+    border: 1px solid #bbb;
+    border-radius: 6px;
+    background: #fff;
+}
+
+.demo-model-title {
+    font-weight: 600;
+}
+
+.demo-model button {
+    padding: 0.3rem 0.5rem;
+    border: 1px solid #bbb;
+    border-radius: 4px;
+    background: #fff;
+    cursor: pointer;
+}
+
+.demo-model .demo-model-selected {
+    background: #bbf7d0;
+}
+
 .drop-zone {
     border: 2px dashed #999;
     border-radius: 6px;

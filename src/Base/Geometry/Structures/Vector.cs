@@ -6,16 +6,42 @@
 //*********************************************************************
 
 using System;
+using System.Diagnostics;
 using Xarial.XCad.Utils;
 
 namespace Xarial.XCad.Geometry.Structures
 {
-    /// <inheritdoc/>
     /// <summary>
     /// Represents the vector
     /// </summary>
-    public class Vector : Point
+    [DebuggerDisplay("{" + nameof(X) + "};{" + nameof(Y) + "};{" + nameof(Z) + "}")]
+    public readonly struct Vector : IEquatable<Vector>
     {
+        /// <summary>
+        /// Converts the vector to the point with the same coordinates
+        /// </summary>
+        /// <param name="vec">Vector to convert</param>
+        public static implicit operator Point(Vector vec) => new Point(vec.X, vec.Y, vec.Z);
+
+        /// <summary>
+        /// Deducts one vector of another
+        /// </summary>
+        /// <param name="vec1">First vector</param>
+        /// <param name="vec2">Second vector</param>
+        /// <returns>Vector directed from the first vector to the second vector</returns>
+        /// <remarks>Direction is the same as in the operator - of <see cref="Point"/>. Use <see cref="Subtract(Vector)"/> to subtract the second vector from the first one</remarks>
+        public static Vector operator -(Vector vec1, Vector vec2)
+            => (Point)vec1 - (Point)vec2;
+
+        /// <summary>
+        /// Adds 2 vectors
+        /// </summary>
+        /// <param name="vec1">First vector</param>
+        /// <param name="vec2">Second vector</param>
+        /// <returns>Sum of the vectors</returns>
+        public static Vector operator +(Vector vec1, Vector vec2)
+            => vec1.Add(vec2);
+
         /// <summary>
         ///Scales the vector
         /// </summary>
@@ -25,29 +51,102 @@ namespace Xarial.XCad.Geometry.Structures
         public static Vector operator *(Vector vec, double scale)
             => new Vector(vec).Scale(scale);
 
-        /// <inheritdoc cref="Point(double, double, double)"/>
+        /// <summary>
+        /// Reverses the vector
+        /// </summary>
+        /// <param name="vec">Vector to reverse</param>
+        /// <returns>Vector of the same length and the opposite direction</returns>
+        public static Vector operator -(Vector vec)
+            => new Vector(-vec.X, -vec.Y, -vec.Z);
+
+        /// <summary>
+        /// Creates the vector between 2 points
+        /// </summary>
+        /// <param name="start">Start point</param>
+        /// <param name="end">End point</param>
+        /// <returns>Vector directed from the start point to the end point</returns>
+        public static Vector FromPoints(Point start, Point end)
+            => new Vector(end.X - start.X, end.Y - start.Y, end.Z - start.Z);
+
+        /// <summary>
+        /// X coordinate
+        /// </summary>
+        public double X { get; }
+
+        /// <summary>
+        /// Y coordinate
+        /// </summary>
+        public double Y { get; }
+
+        /// <summary>
+        /// Z coordinate
+        /// </summary>
+        public double Z { get; }
+
         /// <summary>
         /// Creates vector by 3 coordinates
         /// </summary>
-        public Vector(double x, double y, double z) : base(x, y, z)
+        /// <param name="x">X coordinate</param>
+        /// <param name="y">Y coordinate</param>
+        /// <param name="z">Z coordinate</param>
+        public Vector(double x, double y, double z)
         {
+            X = x;
+            Y = y;
+            Z = z;
         }
 
         /// <summary>
         /// Creates vector by direction
         /// </summary>
         /// <param name="dir">Direction of vector</param>
-        public Vector(double[] dir) : base(dir)
+        /// <exception cref="ArgumentNullException">Thrown when input array is null</exception>
+        /// <exception cref="ArgumentException">Thrown when size of the input array doesn't equal to 3</exception>
+        public Vector(double[] dir)
         {
+            var pt = new Point(dir);
+
+            X = pt.X;
+            Y = pt.Y;
+            Z = pt.Z;
         }
 
         /// <summary>
         /// Creates vector by as a copy of another vector
         /// </summary>
         /// <param name="vec">Vector to copy</param>
-        public Vector(Vector vec) : base(vec.X, vec.Y, vec.Z)
+        public Vector(Vector vec) : this(vec.X, vec.Y, vec.Z)
         {
         }
+
+        /// <inheritdoc cref="Point.ToArray"/>
+        public double[] ToArray()
+            => new double[] { X, Y, Z };
+
+        /// <inheritdoc cref="Point.IsSame(double, double, double, double)"/>
+        public bool IsSame(double x, double y, double z, double tol = Numeric.DEFAULT_NUMERIC_TOLERANCE)
+            => Numeric.Compare(X, x, tol) && Numeric.Compare(Y, y, tol) && Numeric.Compare(Z, z, tol);
+
+        /// <inheritdoc cref="Point.IsSame(Point, double)"/>
+        public bool IsSame(Point pt, double tol = Numeric.DEFAULT_NUMERIC_TOLERANCE)
+            => IsSame(pt.X, pt.Y, pt.Z, tol);
+
+        /// <summary>
+        /// Moves the end of the vector along the direction by specified distance
+        /// </summary>
+        /// <param name="dir">Direction of move</param>
+        /// <param name="dist">Distance</param>
+        /// <returns>New vector</returns>
+        /// <remarks>Direction will be normalized and its length is not considered</remarks>
+        public Vector Move(Vector dir, double dist)
+            => Move(dir.Normalize().Scale(dist));
+
+        /// <summary>
+        /// Moves the end of the vector along another vector
+        /// </summary>
+        /// <param name="moveVec">Direction and length</param>
+        /// <returns>New vector</returns>
+        public Vector Move(Vector moveVec) => Add(moveVec);
 
         /// <summary>
         /// Compares the vectors
@@ -58,11 +157,6 @@ namespace Xarial.XCad.Geometry.Structures
         /// <returns>True if vectors are the same</returns>
         public bool IsSame(Vector vec, bool normalize = true, double tol = Numeric.DEFAULT_NUMERIC_TOLERANCE)
         {
-            if (vec == null)
-            {
-                throw new ArgumentNullException(nameof(vec));
-            }
-
             if (normalize)
             {
                 var thisNorm = this.Normalize();
@@ -80,20 +174,67 @@ namespace Xarial.XCad.Geometry.Structures
         /// <summary>
         /// Normalizes the vector
         /// </summary>
-        /// <returns>New normalized vector</returns>
+        /// <returns>New normalized vector or zero vector if the length of this vector is zero</returns>
         public Vector Normalize()
         {
             var thisLen = GetLength();
-            var thisNorm = new Vector(X / thisLen, Y / thisLen, Z / thisLen);
-            return thisNorm;
+
+            if (thisLen != 0)
+            {
+                return new Vector(X / thisLen, Y / thisLen, Z / thisLen);
+            }
+            else
+            {
+                return new Vector(0, 0, 0);
+            }
         }
+
+        /// <summary>
+        /// Adds another vector to this vector
+        /// </summary>
+        /// <param name="vector">Vector to add</param>
+        /// <returns>Sum of the vectors</returns>
+        public Vector Add(Vector vector)
+            => new Vector(X + vector.X, Y + vector.Y, Z + vector.Z);
+
+        /// <summary>
+        /// Subtracts another vector from this vector
+        /// </summary>
+        /// <param name="vector">Vector to subtract</param>
+        /// <returns>Difference of the vectors</returns>
+        /// <remarks>Direction is opposite to the operator - of <see cref="Point"/>, which subtracts the first operand from the second one</remarks>
+        public Vector Subtract(Vector vector)
+            => new Vector(X - vector.X, Y - vector.Y, Z - vector.Z);
+
+        /// <summary>
+        /// Compares the exact coordinates of the vectors
+        /// </summary>
+        /// <param name="other">Another vector</param>
+        /// <returns>True if all coordinates are equal without the tolerance</returns>
+        /// <remarks>Unlike in <see cref="IsSame(Vector, bool, double)"/> vectors of the different length or of the opposite direction are not equal</remarks>
+        public bool IsEqual(Vector other) => Equals(other);
+
+        /// <inheritdoc cref="IsEqual(Vector)"/>
+        public bool Equals(Vector other) => X.Equals(other.X) && Y.Equals(other.Y) && Z.Equals(other.Z);
+
+        /// <inheritdoc/>
+        public override bool Equals(object obj) => obj is Vector other && Equals(other);
+
+        /// <inheritdoc/>
+        public override int GetHashCode() => Numeric.CombineHashCodes(X, Y, Z);
+
+        /// <summary>
+        /// Converts this vector to point
+        /// </summary>
+        /// <returns>Point with the coordinates of this vector</returns>
+        public Point ToPoint() => new Point(X, Y, Z);
 
         /// <summary>
         /// Scales the vector
         /// </summary>
         /// <param name="scalar">Scalar value</param>
         /// <returns>Scaled vector</returns>
-        public new Vector Scale(double scalar)
+        public Vector Scale(double scalar)
             => new Vector(X * scalar, Y * scalar, Z * scalar);
 
         /// <summary>
@@ -115,11 +256,7 @@ namespace Xarial.XCad.Geometry.Structures
         /// </summary>
         /// <returns>Vector length</returns>
         public double GetLength()
-        {
-            return Math.Sqrt(Math.Pow(X, 2)
-                + Math.Pow(Y, 2)
-                + Math.Pow(Z, 2));
-        }
+            => Math.Sqrt(X * X + Y * Y + Z * Z);
 
         /// <summary>
         /// Calculates the dot product between vectors
@@ -134,7 +271,7 @@ namespace Xarial.XCad.Geometry.Structures
         /// </summary>
         /// <param name="matrix">Transformation matrix</param>
         /// <returns>Transformed vector</returns>
-        public new Vector Transform(TransformMatrix matrix)
+        public Vector Transform(TransformMatrix matrix)
             => new Vector(
                 X * matrix.M11 + Y * matrix.M21 + Z * matrix.M31,
                 X * matrix.M12 + Y * matrix.M22 + Z * matrix.M32,
@@ -148,5 +285,10 @@ namespace Xarial.XCad.Geometry.Structures
         /// <returns>Transformed point</returns>
         public static Vector operator *(Vector vec, TransformMatrix matrix)
             => vec.Transform(matrix);
+
+        /// <summary>
+        /// Converts to string
+        /// </summary>
+        public override string ToString() => $"{X};{Y};{Z}";
     }
 }

@@ -1,0 +1,35 @@
+﻿@namespace Xarial.XCad.Toolkit.Blazor.Components
+
+<div class="xcad-row">
+    @if (!string.IsNullOrEmpty(Box.Label))
+    {
+        <label title="@Box.Tooltip">@Box.Label</label>
+    }
+    <div class="xcad-selbox @(Box.IsActive ? "xcad-selbox-active" : "") @(Box.Enabled ? "" : "xcad-selbox-disabled")"
+         tabindex="@(Box.Enabled ? 0 : -1)" title="@Box.Tooltip" @onclick="Box.Focus" @onfocus="Box.Focus">
+        @foreach (var item in Box.Items)
+        {
+            var text = Box.GetText(item);
+
+            <div class="xcad-selbox-item">
+                <span class="xcad-selbox-item-text" title="@text">@text</span>
+                <button type="button" class="xcad-selbox-remove" title="Remove" aria-label="Remove" disabled="@(!Box.Enabled)" @onclick="() => Box.Remove(item)">×</button>
+            </div>
+        }
+        @if (Box.Items.Count == 0)
+        {
+            <span class="xcad-selbox-placeholder">@(Box.IsActive ? "Select in the view" : "Nothing selected")</span>
+        }
+    </div>
+</div>
+
+@code {
+    /// <summary>
+    /// Selection box to display
+    /// </summary>
+    [Parameter]
+    [EditorRequired]
+    public IBlazorPropertyManagerPageControl Control { get; set; }
+
+    private BlazorPropertyManagerPageSelectionBox Box => (BlazorPropertyManagerPageSelectionBox)Control;
+}

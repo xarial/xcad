@@ -21,7 +21,8 @@ namespace Xarial.XCad.Annotations
         /// <summary>
         /// Position of this annotation
         /// </summary>
-        Point Position { get; set; }
+        /// <remarks>Null if the position of the not committed annotation is not specified, default position is used in this case</remarks>
+        Point? Position { get; set; }
 
         /// <summary>
         /// Font of this annotation

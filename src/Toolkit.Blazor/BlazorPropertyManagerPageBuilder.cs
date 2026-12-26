@@ -37,7 +37,8 @@ namespace Xarial.XCad.Toolkit.Blazor
                   new BlazorPropertyManagerPageCustomItemsComboBoxConstructor(app),
                   new BlazorPropertyManagerPageButtonConstructor(app),
                   new BlazorPropertyManagerPageTabConstructor(),
-                  new BlazorPropertyManagerPageCustomControlConstructor(app))
+                  new BlazorPropertyManagerPageCustomControlConstructor(app),
+                  new BlazorPropertyManagerPageSelectionBoxConstructor(app))
         {
         }
     }

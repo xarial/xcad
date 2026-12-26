@@ -31,6 +31,7 @@ namespace Xarial.XCad.Toolkit.Windows.UI.PropertyPage.Toolkit.Controls
     internal class WpfPropertyManagerPagePage : Page, IWpfPropertyManagerPageControlsHost
     {
         internal event Action<WpfPropertyManagerPagePage> PageShowing;
+        internal event Action<WpfPropertyManagerPagePage> PageShown;
         internal event Action<WpfPropertyManagerPagePage> PageClosed;
 
         internal string Name { get; }
@@ -122,6 +123,8 @@ namespace Xarial.XCad.Toolkit.Windows.UI.PropertyPage.Toolkit.Controls
         }
 
         internal void OnPageShowing() => PageShowing?.Invoke(this);
+
+        internal void OnPageShown() => PageShown?.Invoke(this);
 
         internal void OnPageClosed() => PageClosed?.Invoke(this);
 

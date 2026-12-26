@@ -157,7 +157,7 @@ namespace Xarial.XCad.SolidWorks.Documents
 
                 if (loc != null) 
                 {
-                    drwView.Position = new double[] { loc.X, loc.Y };
+                    drwView.Position = new double[] { loc.Value.X, loc.Value.Y };
                 }
 
                 var scale = Scale;
@@ -231,7 +231,7 @@ namespace Xarial.XCad.SolidWorks.Documents
             }
         }
 
-        public Point Location
+        public Point? Location
         {
             get
             {
@@ -241,14 +241,14 @@ namespace Xarial.XCad.SolidWorks.Documents
                 }
                 else
                 {
-                    return m_Creator.CachedProperties.Get<Point>();
+                    return m_Creator.CachedProperties.Get<Point?>();
                 }
             }
             set
             {
                 if (IsCommitted)
                 {
-                    SetPosition(DrawingView, value);
+                    SetPosition(DrawingView, value ?? throw new ArgumentNullException(nameof(value)));
                 }
                 else
                 {

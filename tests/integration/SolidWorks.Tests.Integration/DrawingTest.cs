@@ -1216,12 +1216,12 @@ namespace SolidWorks.Tests.Integration
                 s2 = sheet2.Scale.AsDouble();
                 s3 = sheet3.Scale.AsDouble();
 
-                p1 = sheet1.DrawingViews["Drawing View1"].Location;
-                p2 = sheet1.DrawingViews["Drawing View2"].Location;
-                p3 = sheet2.DrawingViews["Drawing View3"].Location;
-                p4 = sheet2.DrawingViews["Drawing View4"].Location;
-                p5 = sheet3.DrawingViews["Drawing View5"].Location;
-                p6 = sheet3.DrawingViews["Drawing View6"].Location;
+                p1 = sheet1.DrawingViews["Drawing View1"].Location.Value;
+                p2 = sheet1.DrawingViews["Drawing View2"].Location.Value;
+                p3 = sheet2.DrawingViews["Drawing View3"].Location.Value;
+                p4 = sheet2.DrawingViews["Drawing View4"].Location.Value;
+                p5 = sheet3.DrawingViews["Drawing View5"].Location.Value;
+                p6 = sheet3.DrawingViews["Drawing View6"].Location.Value;
             }
 
             Assert.That(p1.X / s1, Is.EqualTo(0.347683547297297).Within(0.0001).Percent);

@@ -39,5 +39,19 @@ namespace Xarial.XCad.Utils
         /// <param name="tol">Tolerance</param>
         /// <returns>True if equal</returns>
         public static bool Compare(double d1, double d2, double tol = DEFAULT_NUMERIC_TOLERANCE) => Math.Abs(d1 - d2) < tol;
+
+        /// <summary>
+        /// Combines the hash codes of 3 numbers
+        /// </summary>
+        /// <param name="d1">First number</param>
+        /// <param name="d2">Second number</param>
+        /// <param name="d3">Third number</param>
+        /// <returns>Hash code</returns>
+        internal static int CombineHashCodes(double d1, double d2, double d3)
+#if NET461
+            => d1.GetHashCode() ^ d2.GetHashCode() ^ d3.GetHashCode();
+#else
+            => HashCode.Combine(d1, d2, d3);
+#endif
     }
 }

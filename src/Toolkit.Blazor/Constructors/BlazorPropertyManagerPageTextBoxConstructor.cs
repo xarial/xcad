@@ -13,7 +13,7 @@ using Xarial.XCad.Utils.PageBuilder.Base;
 namespace Xarial.XCad.Toolkit.Blazor.Constructors
 {
     [DefaultType(typeof(string))]
-    public class BlazorPropertyManagerPageTextBoxConstructor
+    internal class BlazorPropertyManagerPageTextBoxConstructor
         : BlazorPropertyManagerPageBaseControlConstructor<BlazorPropertyManagerPageTextBox>
     {
         public BlazorPropertyManagerPageTextBoxConstructor(IXApplication app) : base(app)

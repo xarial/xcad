@@ -17,7 +17,11 @@ namespace Tester
 
         protected override void ClosePage(bool cancel)
         {
-            m_Wnd.Hide();
+            if (HandleClosing(cancel))
+            {
+                m_Wnd.Hide();
+                HandleClosed(cancel);
+            }
         }
 
         protected override void ShowPage(TModel model, PropertyManagerPageLayout layout, string name)

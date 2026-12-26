@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Samples.Common;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Drawing;
@@ -12,6 +13,7 @@ using Tester.UI;
 using Xarial.XCad;
 using Xarial.XCad.Base;
 using Xarial.XCad.Base.Attributes;
+using Xarial.XCad.Geometry;
 using Xarial.XCad.Services;
 using Xarial.XCad.Toolkit;
 using Xarial.XCad.Toolkit.Services;
@@ -230,13 +232,34 @@ namespace Tester
             }
         }
 
+        public class SelectionGroup
+        {
+            [Label("Body:")]
+            [Description("Body can also be selected by its face")]
+            public IXBody Body { get; set; }
+
+            [Label("Faces:")]
+            [Description("Faces which are too small are refused by the custom filter")]
+            [SelectionBoxOptions(typeof(MinAreaFilter))]
+            [ControlOptions(height: 80)]
+            public List<IXFace> Faces { get; set; }
+
+            [Label("Any Objects:")]
+            [Description("Objects of other selection boxes can also be selected")]
+            [SelectionBoxOptions(new Type[] { typeof(IXBody), typeof(IXFace) }, AllowSharedEntity = true)]
+            [ControlOptions(height: 80)]
+            public List<IXSelObject> Objects { get; set; }
+        }
+
         public AllControlsGroup AllControls { get; }
+        public SelectionGroup Selection { get; }
         public ReactiveGroup Reactive { get; }
         public DependencyGroup Dependency { get; }
 
         public PageData()
         {
             AllControls = new AllControlsGroup();
+            Selection = new SelectionGroup();
             Reactive = new ReactiveGroup();
             Dependency = new DependencyGroup();
         }
@@ -284,6 +307,8 @@ namespace Tester
             m_Data = new PageData();
 
             page.Show(m_Data);
+
+            ShowModel(app.Documents.Active);
         }
 
         public static void TestPageBuilderSimple()
@@ -297,6 +322,19 @@ namespace Tester
             var data = new SimplePageData();
 
             page.Show(data);
+        }
+
+        private static void ShowModel(TestDocument doc)
+        {
+            var wnd = new Window()
+            {
+                Title = doc.Name,
+                Content = new ModelControl(doc),
+                Width = 250,
+                Height = 300
+            };
+
+            wnd.Show();
         }
 
         private static IServiceProvider CreateServiceProvider(TestApplication app)

@@ -14,6 +14,7 @@ using System.Text;
 using System.Threading;
 using Xarial.XCad.Geometry;
 using Xarial.XCad.Geometry.Primitives;
+using Xarial.XCad.Services;
 using Xarial.XCad.SolidWorks.Services;
 
 namespace Xarial.XCad.SolidWorks.Geometry.Primitives

@@ -474,7 +474,7 @@ namespace Xarial.XCad.SolidWorks
         {
             var face = body.IGetFirstFace();
 
-            Vector normal = null;
+            Vector? normal = null;
 
             while (face != null) 
             {
@@ -483,9 +483,9 @@ namespace Xarial.XCad.SolidWorks
                     return false;
                 }
 
-                if(normal != null)
+                if(normal.HasValue)
                 {
-                    if (!normal.IsParallel(new Vector((double[])face.Normal)))
+                    if (!normal.Value.IsParallel(new Vector((double[])face.Normal)))
                     {
                         return false;
                     }

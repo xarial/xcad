@@ -5,7 +5,7 @@
 }
 @if (visibleTabs.Any())
 {
-    BlazorPropertyManagerPageTab activeTab;
+    IBlazorPropertyManagerPageControlsHost activeTab;
 
     if (m_ActiveTab != null && visibleTabs.Contains(m_ActiveTab))
     {
@@ -26,7 +26,7 @@
                         disabled="@(!t.Enabled)"
                         title="@t.Tooltip"
                         @onclick="() => SelectTab(t)">
-                    @t.Header
+                    @t.Name
                 </button>
             }
         </div>
@@ -38,11 +38,11 @@
 
 @code {
     [Parameter, EditorRequired]
-    public IReadOnlyList<BlazorPropertyManagerPageTab> Tabs { get; set; }
+    public IReadOnlyList<IBlazorPropertyManagerPageControlsHost> Tabs { get; set; }
 
-    private BlazorPropertyManagerPageTab m_ActiveTab;
+    private IBlazorPropertyManagerPageControlsHost m_ActiveTab;
 
-    private void SelectTab(BlazorPropertyManagerPageTab tab)
+    private void SelectTab(IBlazorPropertyManagerPageControlsHost tab)
     {
         m_ActiveTab = tab;
     }

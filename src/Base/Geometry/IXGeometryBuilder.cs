@@ -36,6 +36,11 @@ namespace Xarial.XCad.Geometry
         IXSolidGeometryBuilder SolidBuilder { get; }
 
         /// <summary>
+        /// Provides an access to mesh geometry builder functions
+        /// </summary>
+        IXMemoryMeshGeometryBuilder MeshBuilder { get; }
+
+        /// <summary>
         /// Pre-creates planar region
         /// </summary>
         /// <returns>Region template</returns>

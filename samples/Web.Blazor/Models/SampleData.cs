@@ -1,7 +1,9 @@
-﻿using System.ComponentModel;
+﻿using Samples.Common;
+using System.ComponentModel;
 using System.Diagnostics;
 using Xarial.XCad;
 using Xarial.XCad.Base.Attributes;
+using Xarial.XCad.Geometry;
 using Xarial.XCad.Toolkit.Blazor.Demo.Controls;
 using Xarial.XCad.UI.PropertyPage.Attributes;
 using Xarial.XCad.UI.PropertyPage.Base;
@@ -121,6 +123,24 @@ namespace Web.Blazor.Models
         }
 
         [Tab]
+        public class SelectionTab
+        {
+            [Label("Body:")]
+            [Description("Body can also be selected by its face")]
+            public IXBody Body { get; set; }
+
+            [Label("Faces:")]
+            [Description("Faces which are too small are refused by the custom filter")]
+            [SelectionBoxOptions(typeof(MinAreaFilter))]
+            public List<IXFace> Faces { get; set; }
+
+            [Label("Any Objects:")]
+            [Description("Objects of other selection boxes can also be selected")]
+            [SelectionBoxOptions(new Type[] { typeof(IXBody), typeof(IXFace) }, AllowSharedEntity = true)]
+            public List<IXSelObject> Objects { get; set; }
+        }
+
+        [Tab]
         public class BehaviorTab
         {
             public class StateGroup : INotifyPropertyChanged
@@ -211,6 +231,7 @@ namespace Web.Blazor.Models
         }
 
         public ControlsTab Controls { get; }
+        public SelectionTab Selection { get; }
         public BehaviorTab Behavior { get; }
 
         [Title("Check")]
@@ -219,6 +240,7 @@ namespace Web.Blazor.Models
         public SampleData() 
         {
             Controls = new ControlsTab();
+            Selection = new SelectionTab();
             Behavior = new BehaviorTab();
             CheckAction = OnCheck;
         }

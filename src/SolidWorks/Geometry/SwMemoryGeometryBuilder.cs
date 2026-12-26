@@ -15,6 +15,7 @@ using Xarial.XCad.Geometry;
 using Xarial.XCad.Geometry.Structures;
 using Xarial.XCad.Geometry.Surfaces;
 using Xarial.XCad.Geometry.Wires;
+using Xarial.XCad.Services;
 using Xarial.XCad.SolidWorks.Geometry.Surfaces;
 using Xarial.XCad.SolidWorks.Services;
 using Xarial.XCad.Toolkit.Data;
@@ -31,6 +32,7 @@ namespace Xarial.XCad.SolidWorks.Geometry
         public IXWireGeometryBuilder WireBuilder { get; }
         public IXSheetGeometryBuilder SheetBuilder { get; }
         public IXSolidGeometryBuilder SolidBuilder { get; }
+        public IXMemoryMeshGeometryBuilder MeshBuilder => throw new NotSupportedException("Mesh geometry is not supported");
 
         internal SwApplication Application { get; }
 

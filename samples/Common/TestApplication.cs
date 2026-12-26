@@ -9,7 +9,7 @@ using Xarial.XCad.Documents;
 using Xarial.XCad.Enums;
 using Xarial.XCad.Geometry;
 
-namespace Tester
+namespace Samples.Common
 {
     public class TestApplication : IXApplication
     {
@@ -26,7 +26,9 @@ namespace Tester
 
         public IXApplicationOptions Options => throw new NotImplementedException();
 
-        public IXDocumentRepository Documents => throw new NotImplementedException();
+        IXDocumentRepository IXApplication.Documents => Documents;
+
+        public TestDocumentRepository Documents { get; }
 
         public IXMemoryGeometryBuilder MemoryGeometryBuilder => throw new NotImplementedException();
 
@@ -36,6 +38,11 @@ namespace Tester
 
         public event ApplicationStartingDelegate Starting;
         public event ApplicationIdleDelegate Idle;
+
+        public TestApplication()
+        {
+            Documents = new TestDocumentRepository(new TestDocument(this, "Part1.sldprt"));
+        }
 
         public void Close()
         {

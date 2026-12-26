@@ -11,7 +11,7 @@ using Xarial.XCad.Utils.PageBuilder.PageElements;
 
 namespace Xarial.XCad.Toolkit.Blazor.Controls
 {
-    public class BlazorPropertyManagerPageTextBox : BlazorPropertyManagerPageControl<string>
+    internal class BlazorPropertyManagerPageTextBox : BlazorPropertyManagerPageControl<string>
     {
         protected override event ControlValueChangedDelegate<string> ValueChanged;
 

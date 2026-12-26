@@ -13,7 +13,7 @@ using Xarial.XCad.Utils.PageBuilder.Base;
 namespace Xarial.XCad.Toolkit.Blazor.Constructors
 {
     [DefaultType(typeof(bool))]
-    public class BlazorPropertyManagerPageCheckBoxConstructor
+    internal class BlazorPropertyManagerPageCheckBoxConstructor
         : BlazorPropertyManagerPageBaseControlConstructor<BlazorPropertyManagerPageCheckBox>
     {
         public BlazorPropertyManagerPageCheckBoxConstructor(IXApplication app) : base(app)

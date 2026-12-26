@@ -218,7 +218,7 @@ namespace Xarial.XCad.SolidWorks.Geometry
             }
             else
             {
-                projectedPoint = null;
+                projectedPoint = default;
                 return false;
             }
         }

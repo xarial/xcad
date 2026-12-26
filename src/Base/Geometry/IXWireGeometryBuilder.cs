@@ -71,6 +71,12 @@ namespace Xarial.XCad.Geometry
         public static IXPolylineCurve PreCreatePolyline(this IXWireGeometryBuilder geomBuilder) => geomBuilder.PreCreate<IXPolylineCurve>();
 
         /// <summary>
+        /// Creates a spline template
+        /// </summary>
+        /// <returns>Spline template</returns>
+        public static IXSplineCurve PreCreateSpline(this IXWireGeometryBuilder geomBuilder) => geomBuilder.PreCreate<IXSplineCurve>();
+
+        /// <summary>
         /// Creates a loop
         /// </summary>
         /// <returns>Loop template</returns>

@@ -16,7 +16,7 @@ namespace Xarial.XCad.Toolkit.Blazor.Constructors
     /// <summary>
     /// Renderer selected explicitly via <see cref="TabAttribute"/>
     /// </summary>
-    public class BlazorPropertyManagerPageTabConstructor
+    internal class BlazorPropertyManagerPageTabConstructor
         : GroupConstructor<BlazorPropertyManagerPageTab, BlazorPropertyManagerPagePage>, ITabConstructor
     {
         protected override BlazorPropertyManagerPageTab Create(IGroup parentGroup, IAttributeSet atts, IMetadata[] metadata, ref int numberOfUsedIds)

@@ -16,7 +16,7 @@ namespace Xarial.XCad.Toolkit.Blazor.Controls
     /// <summary>
     /// Number box control
     /// </summary>
-    public class BlazorPropertyManagerPageNumberBox : BlazorPropertyManagerPageControl<object>
+    internal class BlazorPropertyManagerPageNumberBox : BlazorPropertyManagerPageControl<object>
     {
         private const string DEFAULT_TEXT = "0";
 

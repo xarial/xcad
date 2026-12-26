@@ -80,7 +80,7 @@ namespace Base.Tests
             Assert.That(i2.Z, Is.EqualTo(0).Within(0.01).Percent);
 
             Assert.IsFalse(r3);
-            Assert.IsNull(i3);
+            Assert.AreEqual(default(Point), i3);
         }
     }
 }

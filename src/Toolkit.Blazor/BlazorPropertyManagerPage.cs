@@ -132,6 +132,11 @@ namespace Xarial.XCad.Toolkit.Blazor
 
             m_Page.Binding.Dependency.UpdateAll();
 
+            foreach (var handler in GetStateHandlers())
+            {
+                handler.OnPageOpened();
+            }
+
             m_Page.NotifyInvalidated();
         }
 
@@ -146,6 +151,11 @@ namespace Xarial.XCad.Toolkit.Blazor
             {
                 IsOpen = false;
 
+                foreach (var handler in GetStateHandlers())
+                {
+                    handler.OnPageClosed();
+                }
+
                 Closed?.Invoke(cancel ? PageCloseReasons_e.Cancel : PageCloseReasons_e.Okay);
 
                 m_Page.NotifyInvalidated();
@@ -154,6 +164,9 @@ namespace Xarial.XCad.Toolkit.Blazor
 
         /// <inheritdoc/>
         public IDisposable Suppress() => throw new NotImplementedException();
+
+        private IReadOnlyList<IBlazorPropertyManagerPageStateHandler> GetStateHandlers()
+            => m_Page.Binding.Bindings.Select(b => b.Control).OfType<IBlazorPropertyManagerPageStateHandler>().ToArray();
 
         private void OnBindingValueChanged(IBinding binding)
         {

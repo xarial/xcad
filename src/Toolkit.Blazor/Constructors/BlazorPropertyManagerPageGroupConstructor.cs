@@ -18,7 +18,7 @@ namespace Xarial.XCad.Toolkit.Blazor.Constructors
     /// Default renderer for any nested complex-type property (e.g. a nested settings class)
     /// </summary>
     [DefaultType(typeof(SpecialTypes.ComplexType))]
-    public class BlazorPropertyManagerPageGroupConstructor : GroupConstructor<BlazorPropertyManagerPageGroup, BlazorPropertyManagerPagePage>
+    internal class BlazorPropertyManagerPageGroupConstructor : GroupConstructor<BlazorPropertyManagerPageGroup, BlazorPropertyManagerPagePage>
     {
         protected override BlazorPropertyManagerPageGroup Create(IGroup parentGroup, IAttributeSet atts, IMetadata[] metadata, ref int numberOfUsedIds)
             => new BlazorPropertyManagerPageGroup(parentGroup, atts, metadata);

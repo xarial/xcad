@@ -15,7 +15,7 @@ namespace Xarial.XCad.Toolkit.Blazor.Constructors
     /// <summary>
     /// Renderer selected explicitly via <see cref="CustomControlAttribute"/>
     /// </summary>
-    public class BlazorPropertyManagerPageCustomControlConstructor
+    internal class BlazorPropertyManagerPageCustomControlConstructor
         : BlazorPropertyManagerPageBaseControlConstructor<BlazorPropertyManagerPageCustomControl>, ICustomControlConstructor
     {
         public BlazorPropertyManagerPageCustomControlConstructor(IXApplication app) : base(app)

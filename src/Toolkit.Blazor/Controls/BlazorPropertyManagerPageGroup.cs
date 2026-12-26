@@ -18,7 +18,7 @@ namespace Xarial.XCad.Toolkit.Blazor.Controls
     /// <summary>
     /// Rendered as a collapsible fieldset/group box
     /// </summary>
-    public class BlazorPropertyManagerPageGroup : Group, IBlazorPropertyManagerPageControlsHost
+    internal class BlazorPropertyManagerPageGroup : Group, IBlazorPropertyManagerPageControlsHost
     {
         public event Action Invalidated;
 

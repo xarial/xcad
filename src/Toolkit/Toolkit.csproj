@@ -28,6 +28,12 @@
   <ItemGroup>
     <Folder Include="_Pack\" />
   </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="Xarial.XCad.Toolkit.Blazor" />
+    <InternalsVisibleTo Include="Xarial.XCad.Toolkit.Windows" />
+    <InternalsVisibleTo Include="Toolkit.Tests" />
+  </ItemGroup>
   
   <ItemGroup>
     <ProjectReference Include="..\Base\Base.csproj" />

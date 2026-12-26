@@ -14,23 +14,24 @@ namespace Xarial.XCad.Geometry.Structures
     /// <summary>
     /// Structure representing 3D point
     /// </summary>
+    /// <remarks>Point cannot be changed after it is created. Use <see cref="Nullable{T}"/> for the optional point</remarks>
     [DebuggerDisplay("{" + nameof(X) + "};{" + nameof(Y) + "};{" + nameof(Z) + "}")]
-    public class Point
+    public readonly struct Point : IEquatable<Point>
     {
         /// <summary>
         /// X coordinate
         /// </summary>
-        public double X { get; set; }
+        public double X { get; }
 
         /// <summary>
         /// Y coordinate
         /// </summary>
-        public double Y { get; set; }
+        public double Y { get; }
 
         /// <summary>
         /// Z coordinate
         /// </summary>
-        public double Z { get; set; }
+        public double Z { get; }
 
         /// <summary>
         /// Creates point by 3 coordinates
@@ -81,16 +82,8 @@ namespace Xarial.XCad.Geometry.Structures
         /// <param name="pt">Point to compare</param>
         /// <param name="tol">Comparison tolerance</param>
         /// <returns>Result of comparison</returns>
-        /// <exception cref="ArgumentNullException"/>
         public bool IsSame(Point pt, double tol = Numeric.DEFAULT_NUMERIC_TOLERANCE)
-        {
-            if (pt == null)
-            {
-                throw new ArgumentNullException(nameof(pt));
-            }
-
-            return IsSame(pt.X, pt.Y, pt.Z, tol);
-        }
+            => IsSame(pt.X, pt.Y, pt.Z, tol);
 
         /// <summary>
         /// Compares the coordinates of this point to specified values
@@ -176,6 +169,20 @@ namespace Xarial.XCad.Geometry.Structures
 
             return new Point(x / w, y / w, z / w);
         }
+
+        /// <summary>
+        /// Compares the exact coordinates of the points
+        /// </summary>
+        /// <param name="other">Another point</param>
+        /// <returns>True if all coordinates are equal without the tolerance</returns>
+        /// <remarks>Use <see cref="IsSame(Point, double)"/> to compare with the tolerance</remarks>
+        public bool Equals(Point other) => X.Equals(other.X) && Y.Equals(other.Y) && Z.Equals(other.Z);
+
+        /// <inheritdoc/>
+        public override bool Equals(object obj) => obj is Point other && Equals(other);
+
+        /// <inheritdoc/>
+        public override int GetHashCode() => Numeric.CombineHashCodes(X, Y, Z);
 
         /// <summary>
         /// Converts to string

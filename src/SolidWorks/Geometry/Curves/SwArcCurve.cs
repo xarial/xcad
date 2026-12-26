@@ -165,7 +165,7 @@ namespace Xarial.XCad.SolidWorks.Geometry.Curves
 
         protected override void GetEndPoints(out Point start, out Point end)
         {
-            if (Start == null || End == null)
+            if (!m_Creator.CachedProperties.Has<Point>(nameof(Start)) || !m_Creator.CachedProperties.Has<Point>(nameof(End)))
             {
                 throw new Exception("Start or End point is not specified");
             }

@@ -1,0 +1,59 @@
+﻿@namespace Xarial.XCad.Toolkit.Blazor.Components
+@using System.Threading
+@using System.Threading.Tasks
+@implements IDisposable
+
+<div class="xcad-bubble" role="alert" title="Hide" @onclick="Closed">
+    @if (!string.IsNullOrEmpty(Title))
+    {
+        <div class="xcad-bubble-title">@Title</div>
+    }
+    @Message
+</div>
+
+@code {
+    private static readonly TimeSpan m_DisplayTime = TimeSpan.FromSeconds(6);
+
+    /// <summary>
+    /// Title of the message or null
+    /// </summary>
+    [Parameter]
+    public string Title { get; set; }
+
+    /// <summary>
+    /// Message to display
+    /// </summary>
+    [Parameter]
+    [EditorRequired]
+    public string Message { get; set; }
+
+    /// <summary>
+    /// Called when the message is displayed long enough or the user hides it
+    /// </summary>
+    [Parameter]
+    [EditorRequired]
+    public Action Closed { get; set; }
+
+    private readonly CancellationTokenSource m_Cancellation = new CancellationTokenSource();
+
+    /// <inheritdoc/>
+    protected override void OnInitialized()
+    {
+        _ = CloseLaterAsync(m_Cancellation.Token);
+    }
+
+    /// <inheritdoc/>
+    public void Dispose() => m_Cancellation.Cancel();
+
+    private async Task CloseLaterAsync(CancellationToken cancellationToken)
+    {
+        try
+        {
+            await Task.Delay(m_DisplayTime, cancellationToken);
+            Closed.Invoke();
+        }
+        catch (OperationCanceledException)
+        {
+        }
+    }
+}

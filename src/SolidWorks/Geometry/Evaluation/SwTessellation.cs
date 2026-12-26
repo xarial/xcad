@@ -157,89 +157,92 @@ namespace Xarial.XCad.SolidWorks.Geometry.Evaluation
 
         public IReadOnlyList<BodyTesselation> Tessellation => m_Creator.Element;
 
-        public IEnumerable<Point> Positions 
+        public TriangleMesh Mesh
         {
-            get 
+            get
             {
-                double lengthConvFactor;
-
-                if (UserUnits) 
+                if (m_Mesh == null)
                 {
-                    lengthConvFactor = m_Doc.Units.GetLengthConversionFactor();
-                }
-                else 
-                {
-                    lengthConvFactor = 1;
+                    m_Mesh = new TriangleMesh(IteratePositions().ToArray(), IterateTriangleIndices().ToArray(), IterateNormals().ToArray());
                 }
 
-                foreach (var tessData in Tessellation)
-                {
-                    var tess = tessData.Tesselation;
-                    var transform = GetTransformation(tessData);
+                return m_Mesh;
+            }
+        }
 
-                    for (int i = 0; i < tess.GetVertexCount(); i++)
+        private IEnumerable<Point> IteratePositions()
+        {
+            double lengthConvFactor;
+
+            if (UserUnits) 
+            {
+                lengthConvFactor = m_Doc.Units.GetLengthConversionFactor();
+            }
+            else 
+            {
+                lengthConvFactor = 1;
+            }
+
+            foreach (var tessData in Tessellation)
+            {
+                var tess = tessData.Tesselation;
+                var transform = GetTransformation(tessData);
+
+                for (int i = 0; i < tess.GetVertexCount(); i++)
+                {
+                    var pos = new Point((double[])tess.GetVertexPoint(i));
+
+                    if (transform != null) 
                     {
-                        var pos = new Point((double[])tess.GetVertexPoint(i));
-
-                        if (transform != null) 
-                        {
-                            pos *= transform;
-                        }
-
-                        if (UserUnits)
-                        {
-                            pos = pos.Scale(lengthConvFactor);
-                        }
-
-                        yield return pos;
+                        pos *= transform;
                     }
+
+                    if (UserUnits)
+                    {
+                        pos = pos.Scale(lengthConvFactor);
+                    }
+
+                    yield return pos;
                 }
             }
         }
 
-        public IEnumerable<int> TriangleIndices 
+        private IEnumerable<int> IterateTriangleIndices()
         {
-            get
+            var offset = 0;
+
+            foreach (var tessData in Tessellation)
             {
-                var offset = 0;
+                var tess = tessData.Tesselation;
 
-                foreach (var tessData in Tessellation)
+                for (int i = 0; i < tess.GetFacetCount(); i++)
                 {
-                    var tess = tessData.Tesselation;
+                    var fins = (int[])tess.GetFacetFins(i);
 
-                    for (int i = 0; i < tess.GetFacetCount(); i++)
+                    if (fins.Length == 3)
                     {
-                        var fins = (int[])tess.GetFacetFins(i);
+                        var vertices = (int[])tess.GetFinVertices(fins[0]);
 
-                        if (fins.Length == 3)
+                        yield return vertices[0] + offset;
+                        yield return vertices[1] + offset;
+
+                        if (vertices.Length == 2)
                         {
-                            var vertices = (int[])tess.GetFinVertices(fins[0]);
+                            var nextVertices = (int[])tess.GetFinVertices(fins[1]);
 
-                            yield return vertices[0] + offset;
-                            yield return vertices[1] + offset;
-
-                            if (vertices.Length == 2)
+                            if (nextVertices.Length == 2)
                             {
-                                var nextVertices = (int[])tess.GetFinVertices(fins[1]);
-
-                                if (nextVertices.Length == 2)
+                                if (nextVertices[0] == vertices[0] || nextVertices[0] == vertices[1])
                                 {
-                                    if (nextVertices[0] == vertices[0] || nextVertices[0] == vertices[1])
-                                    {
-                                        yield return nextVertices[1] + offset;
-                                    }
-                                    else if (nextVertices[1] == vertices[0] || nextVertices[1] == vertices[1])
-                                    {
-                                        yield return nextVertices[0] + offset;
-                                    }
-                                    else
-                                    {
-                                        throw new Exception("Fin vertices are not connected");
-                                    }
+                                    yield return nextVertices[1] + offset;
+                                }
+                                else if (nextVertices[1] == vertices[0] || nextVertices[1] == vertices[1])
+                                {
+                                    yield return nextVertices[0] + offset;
                                 }
                                 else
                                 {
-                                    throw new Exception("It must be 2 vertices per fin");
+                                    throw new Exception("Fin vertices are not connected");
                                 }
                             }
                             else
@@ -247,38 +250,39 @@ namespace Xarial.XCad.SolidWorks.Geometry.Evaluation
                                 throw new Exception("It must be 2 vertices per fin");
                             }
                         }
-                        else 
+                        else
                         {
-                            throw new Exception("It must be 3 fins per facet");
+                            throw new Exception("It must be 2 vertices per fin");
                         }
                     }
-
-                    offset += tess.GetVertexCount();
+                    else 
+                    {
+                        throw new Exception("It must be 3 fins per facet");
+                    }
                 }
+
+                offset += tess.GetVertexCount();
             }
         }
 
-        public IEnumerable<Vector> Normals
+        private IEnumerable<Vector> IterateNormals()
         {
-            get
+            foreach (var tessData in Tessellation)
             {
-                foreach (var tessData in Tessellation)
+                var tess = tessData.Tesselation;
+
+                var transform = GetTransformation(tessData);
+
+                for (int i = 0; i < tess.GetVertexCount(); i++)
                 {
-                    var tess = tessData.Tesselation;
+                    var norm = new Vector((double[])tess.GetVertexNormal(i));
 
-                    var transform = GetTransformation(tessData);
-
-                    for (int i = 0; i < tess.GetVertexCount(); i++)
+                    if (transform != null) 
                     {
-                        var norm = new Vector((double[])tess.GetVertexNormal(i));
-
-                        if (transform != null) 
-                        {
-                            norm *= transform;
-                        }
-
-                        yield return norm;
+                        norm *= transform;
                     }
+
+                    yield return norm;
                 }
             }
         }
@@ -356,6 +360,8 @@ namespace Xarial.XCad.SolidWorks.Geometry.Evaluation
         protected readonly IElementCreator<IReadOnlyList<BodyTesselation>> m_Creator;
 
         private readonly ISwDocument3D m_Doc;
+
+        private TriangleMesh m_Mesh;
 
         internal SwTessellation(ISwDocument3D doc)
         {

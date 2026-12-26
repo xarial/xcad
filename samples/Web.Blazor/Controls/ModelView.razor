@@ -1,0 +1,30 @@
+@namespace Xarial.XCad.Toolkit.Blazor.Demo.Controls
+@implements IDisposable
+
+<div class="demo-model">
+    <div class="demo-model-title">@Document.Name</div>
+    @foreach (var obj in Document.Objects)
+    {
+        <button class="@(obj.IsSelected ? "demo-model-selected" : "")" @onclick="() => Document.Selections.Pick(obj)">@obj.Name</button>
+    }
+    <button @onclick="Document.Selections.Clear">Clear Selection</button>
+</div>
+
+@code {
+
+    [Parameter]
+    [EditorRequired]
+    public TestDocument Document { get; set; }
+
+    protected override void OnInitialized()
+    {
+        Document.Selections.Changed += OnSelectionChanged;
+    }
+
+    private void OnSelectionChanged() => InvokeAsync(StateHasChanged);
+
+    public void Dispose()
+    {
+        Document.Selections.Changed -= OnSelectionChanged;
+    }
+}

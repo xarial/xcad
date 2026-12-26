@@ -11,7 +11,7 @@ using Xarial.XCad.Utils.PageBuilder.PageElements;
 
 namespace Xarial.XCad.Toolkit.Blazor.Controls
 {
-    public class BlazorPropertyManagerPageCheckBox : BlazorPropertyManagerPageControl<bool>
+    internal class BlazorPropertyManagerPageCheckBox : BlazorPropertyManagerPageControl<bool>
     {
         protected override event ControlValueChangedDelegate<bool> ValueChanged;
 

@@ -11,6 +11,75 @@ namespace Base.Tests
     public class VectorTest
     {
         [Test]
+        public void AddSubtractTest()
+        {
+            var v1 = new Vector(1, 2, 3);
+            var v2 = new Vector(10, -20, 30);
+
+            CollectionAssert.AreEqual(new double[] { 11, -18, 33 }, v1.Add(v2).ToArray());
+            CollectionAssert.AreEqual(new double[] { -9, 22, -27 }, v1.Subtract(v2).ToArray());
+            CollectionAssert.AreEqual(new double[] { 9, -22, 27 }, (v1 - v2).ToArray());
+            CollectionAssert.AreEqual(new double[] { -1, -2, -3 }, (-v1).ToArray());
+        }
+
+        [Test]
+        public void FromPointsTest()
+        {
+            var start = new Point(1, 2, 3);
+            var end = new Point(2, 4, 6);
+
+            CollectionAssert.AreEqual(new double[] { 1, 2, 3 }, Vector.FromPoints(start, end).ToArray());
+            CollectionAssert.AreEqual((start - end).ToArray(), Vector.FromPoints(start, end).ToArray());
+        }
+
+        [Test]
+        public void NormalizeTest()
+        {
+            CollectionAssert.AreEqual(new double[] { 0, 0.6, 0.8 }, new Vector(0, 3, 4).Normalize().ToArray());
+            CollectionAssert.AreEqual(new double[] { 0, 0, 0 }, new Vector(0, 0, 0).Normalize().ToArray());
+        }
+
+        [Test]
+        public void IsEqualTest()
+        {
+            var vec = new Vector(1, 2, 3);
+
+            Assert.IsTrue(vec.IsEqual(new Vector(1, 2, 3)));
+            Assert.IsFalse(vec.IsEqual(new Vector(-1, -2, -3)));
+            Assert.IsFalse(vec.IsEqual(new Vector(2, 4, 6)));
+            Assert.IsTrue(vec.Equals(new Vector(1, 2, 3)));
+            Assert.AreEqual(vec.GetHashCode(), new Vector(1, 2, 3).GetHashCode());
+            Assert.IsFalse(vec.Equals((object)null));
+        }
+
+        [Test]
+        public void PointMembersTest()
+        {
+            var vec = new Vector(1, 2, 3);
+            Point pt = vec;
+
+            CollectionAssert.AreEqual(new double[] { 1, 2, 3 }, pt.ToArray());
+            CollectionAssert.AreEqual(new double[] { 2, 4, 6 }, (vec + vec).ToArray());
+            Assert.IsInstanceOf<Vector>(vec + vec);
+            CollectionAssert.AreEqual(new double[] { 1, 2, 5 }, vec.Move(new Vector(0, 0, 4), 2).ToArray());
+            CollectionAssert.AreEqual(new double[] { 1, 2, 7 }, vec.Move(new Vector(0, 0, 4)).ToArray());
+            Assert.IsInstanceOf<Vector>(vec.Move(new Vector(0, 0, 4)));
+            Assert.IsTrue(vec.IsSame(1, 2, 3));
+            Assert.IsTrue(vec.IsSame(new Vector(-2, -4, -6)));
+            Assert.IsFalse(vec.IsSame(new Vector(-1, -2, -3), 0.001));
+            Assert.AreEqual(pt.ToString(), vec.ToString());
+        }
+
+        [Test]
+        public void ToPointTest()
+        {
+            var pt = new Vector(1, 2, 3).ToPoint();
+
+            Assert.AreEqual(typeof(Point), pt.GetType());
+            CollectionAssert.AreEqual(new double[] { 1, 2, 3 }, pt.ToArray());
+        }
+
+        [Test]
         public void TransformTest() 
         {
             //sw transform data: -0.708267430806948, 0.347623567688267, 0.614422575794384, -0.705944223333632, -0.348767569783138, -0.616444592651635, 8.88178419700125E-16, -0.870355695940025, 0.492423560103246, 0.232454472653307, 0.28957519769969, 5.93062288453039E-02, 1, 0, 0, 0

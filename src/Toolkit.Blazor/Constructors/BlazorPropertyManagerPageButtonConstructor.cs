@@ -14,7 +14,7 @@ using Xarial.XCad.Utils.PageBuilder.Base;
 namespace Xarial.XCad.Toolkit.Blazor.Constructors
 {
     [DefaultType(typeof(Action))]
-    public class BlazorPropertyManagerPageButtonConstructor
+    internal class BlazorPropertyManagerPageButtonConstructor
         : BlazorPropertyManagerPageBaseControlConstructor<BlazorPropertyManagerPageButton>
     {
         public BlazorPropertyManagerPageButtonConstructor(IXApplication app) : base(app)

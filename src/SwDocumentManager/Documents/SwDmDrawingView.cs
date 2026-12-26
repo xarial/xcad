@@ -41,7 +41,7 @@ namespace Xarial.XCad.SwDocumentManager.Documents
     internal class SwDmDrawingView : SwDmSelObject, ISwDmDrawingView
     {
         #region Not Supported
-        public Point Location { get => throw new NotSupportedException(); set => throw new NotSupportedException(); }
+        public Point? Location { get => throw new NotSupportedException(); set => throw new NotSupportedException(); }
         TSelObject IXObjectContainer.ConvertObject<TSelObject>(TSelObject obj)
             => throw new NotSupportedException();
         public void Update() => throw new NotSupportedException();

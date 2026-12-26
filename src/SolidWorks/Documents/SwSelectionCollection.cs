@@ -45,6 +45,7 @@ namespace Xarial.XCad.SolidWorks.Documents
 
         private readonly NewSelectionEventHandler m_NewSelectionEventHandler;
         private readonly ClearSelectionEventHandler m_ClearSelectionEventHandler;
+        private readonly SubmitSelectionEventHandler m_SubmitSelectionEventHandler;
 
         public event NewSelectionDelegate NewSelection 
         {
@@ -70,6 +71,18 @@ namespace Xarial.XCad.SolidWorks.Documents
             }
         }
 
+        public event SubmitSelectionDelegate SubmitSelection
+        {
+            add
+            {
+                m_SubmitSelectionEventHandler.Attach(value);
+            }
+            remove
+            {
+                m_SubmitSelectionEventHandler.Detach(value);
+            }
+        }
+
         public int Count => SelMgr.GetSelectedObjectCount2(-1);
 
         public IXSelObject this[string name] => m_RepoHelper.Get(name);
@@ -87,6 +100,7 @@ namespace Xarial.XCad.SolidWorks.Documents
 
             m_NewSelectionEventHandler = new NewSelectionEventHandler(doc, app);
             m_ClearSelectionEventHandler = new ClearSelectionEventHandler(doc, app);
+            m_SubmitSelectionEventHandler = new SubmitSelectionEventHandler(doc, app);
         }
 
         public void ReplaceRange(IEnumerable<IXSelObject> ents, CancellationToken cancellationToken)
@@ -140,12 +154,12 @@ namespace Xarial.XCad.SolidWorks.Documents
 
             var selMgr = Model.ISelectionManager;
 
-            var entsToDeSelect = ents.Cast<ISwSelObject>().ToList();
+            var entsToDeSelect = ents.Cast<SwSelObject>().ToList();
 
             for (int i = selMgr.GetSelectedObjectCount2(-1); i >= 1; i--)
             {
-                var entToDeSelect = entsToDeSelect.FirstOrDefault(
-                    e => m_App.Sw.IsSame(selMgr.GetSelectedObject6(i, -1), e.Dispatch) == (int)swObjectEquality.swObjectSame);
+                var disp = selMgr.GetSelectedObject6(i, -1);
+                var entToDeSelect = entsToDeSelect.FirstOrDefault(e => e.IsSameDispatch(disp));
                 
                 if (entToDeSelect != null)
                 {
@@ -209,6 +223,7 @@ namespace Xarial.XCad.SolidWorks.Documents
         {
             m_NewSelectionEventHandler.Dispose();
             m_ClearSelectionEventHandler.Dispose();
+            m_SubmitSelectionEventHandler.Dispose();
         }
     }
 }

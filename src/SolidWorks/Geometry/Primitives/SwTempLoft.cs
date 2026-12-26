@@ -7,20 +7,20 @@
 
 using SolidWorks.Interop.sldworks;
 using System;
-using System.Collections.Generic;
 using System.Linq;
 using System.Threading;
 using Xarial.XCad.Geometry;
+using Xarial.XCad.Geometry.Curves;
 using Xarial.XCad.Geometry.Primitives;
-using Xarial.XCad.Geometry.Surfaces;
+using Xarial.XCad.SolidWorks.Geometry.Curves;
 using Xarial.XCad.SolidWorks.Geometry.Exceptions;
-using Xarial.XCad.SolidWorks.Geometry.Surfaces;
 
 namespace Xarial.XCad.SolidWorks.Geometry.Primitives
 {
     public interface ISwTempLoft : IXLoft, ISwTempPrimitive
     {
-        new ISwPlanarRegion[] Profiles { get; set; }
+        new ISwCurve[] Profiles { get; set; }
+        new ISwCurve[] Guides { get; set; }
     }
 
     public interface ISwTempSurfaceLoft : ISwTempLoft, ISwTempPrimitive
@@ -29,10 +29,16 @@ namespace Xarial.XCad.SolidWorks.Geometry.Primitives
 
     internal class SwTempSurfaceLoft : SwTempPrimitive, ISwTempSurfaceLoft
     {
-        IXPlanarRegion[] IXLoft.Profiles
+        IXCurve[] IXLoft.Profiles
         {
             get => Profiles;
-            set => Profiles = value.Cast<ISwPlanarRegion>().ToArray();
+            set => Profiles = value?.Cast<ISwCurve>().ToArray();
+        }
+
+        IXCurve[] IXLoft.Guides
+        {
+            get => Guides;
+            set => Guides = value?.Cast<ISwCurve>().ToArray();
         }
 
         internal SwTempSurfaceLoft(SwTempBody[] bodies, ISwApplication app, bool isCreated)
@@ -40,9 +46,25 @@ namespace Xarial.XCad.SolidWorks.Geometry.Primitives
         {
         }
 
-        public ISwPlanarRegion[] Profiles
+        public ISwCurve[] Profiles
         {
-            get => m_Creator.CachedProperties.Get<ISwPlanarRegion[]>();
+            get => m_Creator.CachedProperties.Get<ISwCurve[]>();
+            set
+            {
+                if (IsCommitted)
+                {
+                    throw new CommitedSegmentReadOnlyParameterException();
+                }
+                else
+                {
+                    m_Creator.CachedProperties.Set(value);
+                }
+            }
+        }
+
+        public ISwCurve[] Guides
+        {
+            get => m_Creator.CachedProperties.Get<ISwCurve[]>();
             set
             {
                 if (IsCommitted)
@@ -58,34 +80,40 @@ namespace Xarial.XCad.SolidWorks.Geometry.Primitives
 
         protected override ISwTempBody[] CreateBodies(CancellationToken cancellationToken)
         {
-            var bodies = new List<SwTempBody>();
-
-            if (Profiles.Length > 1)
+            if (Profiles?.Length > 1)
             {
-                var profiles = Profiles.Select(p => GetSingleCurve(p.OuterLoop.IterateCurves().SelectMany(c => c.Curves).ToArray()).MakeBsplineCurve2()).ToArray();
+                var matchingFaces = new IFace2[0];
 
-                var guides = new ICurve[] { };
-                var surf = (ISurface)m_Modeler.CreateLoftSurface(profiles, false, false, guides, 0, 0,
-                    null, null, guides, guides, false, false, null, null, -1, -1, -1, -1);
+                var surf = (ISurface)m_Modeler.CreateLoftSurface(CreateSplines(Profiles), false, false, CreateSplines(Guides ?? new ISwCurve[0]), 0, 0,
+                    null, null, matchingFaces, matchingFaces, false, false, null, null, -1, -1, -1, -1);
 
-                var surfParams = surf.Parameterization2();
-                var uvRange = new double[] { surfParams.UMin, surfParams.UMax, surfParams.VMin, surfParams.VMax };
-
-                var body = (IBody2)m_Modeler.CreateSheetFromSurface(surf, uvRange);
-
-                if (body != null)
+                if (surf != null)
                 {
-                    return new ISwTempBody[] { m_App.CreateObjectFromDispatch<SwTempBody>(body, null) };
+                    var surfParams = surf.Parameterization2();
+                    var uvRange = new double[] { surfParams.UMin, surfParams.UMax, surfParams.VMin, surfParams.VMax };
+
+                    var body = (IBody2)m_Modeler.CreateSheetFromSurface(surf, uvRange);
+
+                    if (body != null)
+                    {
+                        return new ISwTempBody[] { m_App.CreateObjectFromDispatch<SwTempBody>(body, null) };
+                    }
+                    else
+                    {
+                        throw new Exception("Failed to create loft body");
+                    }
                 }
                 else
                 {
-                    throw new Exception("Failed to create loft body");
+                    throw new Exception("Failed to create loft surface. Check that each guide crosses each profile");
                 }
             }
-            else 
+            else
             {
                 throw new Exception("More than one profile is required");
             }
         }
+
+        private Curve[] CreateSplines(ISwCurve[] curves) => curves.Select(c => GetSingleCurve(c.Curves).MakeBsplineCurve2()).ToArray();
     }
 }

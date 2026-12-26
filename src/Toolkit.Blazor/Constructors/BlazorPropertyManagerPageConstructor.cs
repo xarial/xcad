@@ -11,7 +11,7 @@ using Xarial.XCad.Utils.PageBuilder.Constructors;
 
 namespace Xarial.XCad.Toolkit.Blazor.Constructors
 {
-    public class BlazorPropertyManagerPageConstructor : PageConstructor<BlazorPropertyManagerPagePage>
+    internal class BlazorPropertyManagerPageConstructor : PageConstructor<BlazorPropertyManagerPagePage>
     {
         protected override BlazorPropertyManagerPagePage Create(IAttributeSet atts)
             => new BlazorPropertyManagerPagePage(atts);

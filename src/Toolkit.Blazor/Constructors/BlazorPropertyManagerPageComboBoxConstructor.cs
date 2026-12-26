@@ -15,7 +15,7 @@ using Xarial.XCad.Utils.PageBuilder.Core;
 
 namespace Xarial.XCad.Toolkit.Blazor.Constructors
 {
-    public abstract class BlazorPropertyManagerPageComboBoxConstructorBase<TVal>
+    internal abstract class BlazorPropertyManagerPageComboBoxConstructorBase<TVal>
         : BlazorPropertyManagerPageBaseControlConstructor<BlazorPropertyManagerPageComboBox<TVal>>
     {
         protected BlazorPropertyManagerPageComboBoxConstructorBase(IXApplication app) : base(app)
@@ -30,7 +30,7 @@ namespace Xarial.XCad.Toolkit.Blazor.Constructors
     /// Default renderer for any enum-typed property
     /// </summary>
     [DefaultType(typeof(SpecialTypes.EnumType))]
-    public class BlazorPropertyManagerPageEnumComboBoxConstructor
+    internal class BlazorPropertyManagerPageEnumComboBoxConstructor
         : BlazorPropertyManagerPageComboBoxConstructorBase<Enum>
     {
         public BlazorPropertyManagerPageEnumComboBoxConstructor(IXApplication app) : base(app)
@@ -41,7 +41,7 @@ namespace Xarial.XCad.Toolkit.Blazor.Constructors
     /// <summary>
     /// Renderer selected explicitly via <see cref="ComboBoxAttribute"/>, for any property type
     /// </summary>
-    public class BlazorPropertyManagerPageCustomItemsComboBoxConstructor
+    internal class BlazorPropertyManagerPageCustomItemsComboBoxConstructor
         : BlazorPropertyManagerPageComboBoxConstructorBase<object>, ICustomItemsComboBoxControlConstructor
     {
         public BlazorPropertyManagerPageCustomItemsComboBoxConstructor(IXApplication app) : base(app)

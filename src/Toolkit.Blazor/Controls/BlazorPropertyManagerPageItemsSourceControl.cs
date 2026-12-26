@@ -13,7 +13,7 @@ using Xarial.XCad.Utils.PageBuilder.PageElements;
 
 namespace Xarial.XCad.Toolkit.Blazor.Controls
 {
-    public abstract class BlazorPropertyManagerPageItemsSourceControl<TVal> : BlazorPropertyManagerPageControl<TVal>, IItemsControl
+    internal abstract class BlazorPropertyManagerPageItemsSourceControl<TVal> : BlazorPropertyManagerPageControl<TVal>, IItemsControl
     {
         protected override event ControlValueChangedDelegate<TVal> ValueChanged;
 

@@ -174,7 +174,7 @@ namespace Xarial.XCad.SolidWorks.Annotations
 
             if (Position != null) 
             {
-                SetPosition(ann, Position);
+                SetPosition(ann, Position.Value);
             }
 
             if (Color != null) 

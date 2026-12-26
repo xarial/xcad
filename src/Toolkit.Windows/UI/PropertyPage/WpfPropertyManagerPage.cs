@@ -128,6 +128,8 @@ namespace Xarial.XCad.Toolkit.Windows.UI.PropertyPage
             ShowPage(model, m_Page.Layout, m_Page.Name);
 
             m_Page.Binding.Dependency.UpdateAll();
+
+            m_Page.OnPageShown();
         }
 
         protected abstract void ShowPage(TModel model, PropertyManagerPageLayout layout, string name);

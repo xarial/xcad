@@ -684,7 +684,7 @@ namespace SolidWorks.Tests.Integration
             int faceCount2;
             double faceArea2;
 
-            var line1 = Application.MemoryGeometryBuilder.CreateLine(new Point(-0.1, 0.01, 0.1), new Point(0.1, 0, 0.2));
+            var line1 = Application.MemoryGeometryBuilder.CreateLineCurve(new Point(-0.1, 0.01, 0.1), new Point(0.1, 0, 0.2));
             var arc1 = Application.MemoryGeometryBuilder.WireBuilder.PreCreateArc();
             arc1.Start = new Point(-0.1, 0, 0);
             arc1.End = new Point(0, 0.1, 0);
@@ -692,26 +692,18 @@ namespace SolidWorks.Tests.Integration
             arc1.Commit();
 
             var loft1 = Application.MemoryGeometryBuilder.SheetBuilder.PreCreateLoft();
-            loft1.Profiles = new IXPlanarRegion[]
-            {
-                Application.MemoryGeometryBuilder.CreateRegionFromSegments(line1),
-                Application.MemoryGeometryBuilder.CreateRegionFromSegments(arc1)
-            };
+            loft1.Profiles = new IXCurve[] { line1, (IXCurve)arc1 };
             loft1.Commit();
 
             var body1 = ((ISwBody)loft1.Bodies.First()).Body;
             faceCount1 = body1.GetFaceCount();
             faceArea1 = body1.IGetFirstFace().GetArea();
 
-            var circle2_1 = Application.MemoryGeometryBuilder.CreateCircle(new Point(0, 0, 0), new Vector(0, 1, 0), 0.1);
-            var circle2_2 = Application.MemoryGeometryBuilder.CreateCircle(new Point(0.1, 0.2, 0), new Vector(0, 1, 0), 0.05);
+            var circle2_1 = Application.MemoryGeometryBuilder.CreateCircleCurve(new Point(0, 0, 0), new Vector(0, 1, 0), 0.1);
+            var circle2_2 = Application.MemoryGeometryBuilder.CreateCircleCurve(new Point(0.1, 0.2, 0), new Vector(0, 1, 0), 0.05);
 
             var loft2 = Application.MemoryGeometryBuilder.SheetBuilder.PreCreateLoft();
-            loft2.Profiles = new IXPlanarRegion[]
-            {
-                Application.MemoryGeometryBuilder.CreateRegionFromSegments(circle2_1),
-                Application.MemoryGeometryBuilder.CreateRegionFromSegments(circle2_2)
-            };
+            loft2.Profiles = new IXCurve[] { circle2_1, circle2_2 };
             loft2.Commit();
             var body2 = ((ISwBody)loft2.Bodies.First()).Body;
             faceCount2 = body2.GetFaceCount();
@@ -722,6 +714,35 @@ namespace SolidWorks.Tests.Integration
 
             Assert.AreEqual(1, faceCount2);
             Assert.That(faceArea2, Is.EqualTo(0.050252475535647226).Within(0.001).Percent);
+        }
+
+        [Test]
+        public void CreateSurfaceLoftGuidesTest()
+        {
+            var builder = Application.MemoryGeometryBuilder;
+
+            IXCurve CreateProfile(double x) => builder.CreateLineCurve(new Point(x, 0, 0), new Point(x, 0.1, 0));
+
+            IXCurve CreateGuide(double y) => builder.CreateArcCurve(new Point(0.05, y, -0.12), new Vector(0, 1, 0), new Point(0, y, 0), new Point(0.1, y, 0));
+
+            var guide1 = CreateGuide(0);
+            var guide2 = CreateGuide(0.1);
+
+            var profiles = new IXCurve[] { CreateProfile(0), CreateProfile(0.1) };
+
+            var flatFace = ((ISwBody)builder.CreateSurfaceLoft(profiles).Bodies.Single()).Body.IGetFirstFace();
+            var loft = builder.CreateSurfaceLoft(profiles, new IXCurve[] { guide1, guide2 });
+            var face = ((ISwBody)loft.Bodies.Single()).Body.IGetFirstFace();
+
+            double GetDistance(IFace2 targetFace, Point pt)
+                => Vector.FromPoints(pt, new Point(((double[])targetFace.GetClosestPointOn(pt.X, pt.Y, pt.Z)).Take(3).ToArray())).GetLength();
+
+            var apex1 = new Point(0.05, 0, 0.01);
+            var apex2 = new Point(0.05, 0.1, 0.01);
+
+            Assert.That(GetDistance(flatFace, apex1), Is.EqualTo(0.01).Within(1E-5));
+            Assert.That(GetDistance(face, apex1), Is.EqualTo(0).Within(1E-5));
+            Assert.That(GetDistance(face, apex2), Is.EqualTo(0).Within(1E-5));
         }
     }
 }

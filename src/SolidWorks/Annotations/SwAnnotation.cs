@@ -66,7 +66,7 @@ namespace Xarial.XCad.SolidWorks.Annotations
             m_Creator = new ElementCreator<IAnnotation>(lazyAnn, CreateAnnotation);
         }
 
-        public Point Position
+        public Point? Position
         {
             get
             {
@@ -76,14 +76,14 @@ namespace Xarial.XCad.SolidWorks.Annotations
                 }
                 else 
                 {
-                    return m_Creator.CachedProperties.Get<Point>();
+                    return m_Creator.CachedProperties.Get<Point?>();
                 }
             }
             set
             {
                 if (IsCommitted)
                 {
-                    SetPosition(Annotation, value);
+                    SetPosition(Annotation, value ?? throw new ArgumentNullException(nameof(value)));
                 }
                 else 
                 {

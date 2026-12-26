@@ -473,7 +473,7 @@ namespace Xarial.XCad.SolidWorks.Graphics
             m_MathUtils = m_Doc.OwnerApplication.Sw.IGetMathUtility();
         }
 
-        public Point Location
+        public Point? Location
         {
             get
             {
@@ -483,7 +483,7 @@ namespace Xarial.XCad.SolidWorks.Graphics
                 }
                 else
                 {
-                    return m_Creator.CachedProperties.Get<Point>();
+                    return m_Creator.CachedProperties.Get<Point?>();
                 }
             }
             set
@@ -499,7 +499,7 @@ namespace Xarial.XCad.SolidWorks.Graphics
             }
         }
 
-        public Point Anchor
+        public Point? Anchor
         {
             get
             {
@@ -510,7 +510,7 @@ namespace Xarial.XCad.SolidWorks.Graphics
                 }
                 else
                 {
-                    return m_Creator.CachedProperties.Get<Point>();
+                    return m_Creator.CachedProperties.Get<Point?>();
                 }
             }
             set
@@ -531,19 +531,21 @@ namespace Xarial.XCad.SolidWorks.Graphics
 
         protected override void SetPosition(ICallout callout)
         {
-            if (Anchor == null)
+            var anchor = Anchor;
+
+            if (anchor == null)
             {
                 throw new NullReferenceException($"Anchor point if the callout is not specified");
             }
 
             if (Location != null)
             {
-                callout.Position = (MathPoint)m_MathUtils.CreatePoint(Location.ToArray());
+                callout.Position = (MathPoint)m_MathUtils.CreatePoint(Location.Value.ToArray());
             }
 
             for (int i = 0; i < Rows.Length; i++)
             {
-                callout.SetTargetPoint(i, Anchor.X, Anchor.Y, Anchor.Z);
+                callout.SetTargetPoint(i, anchor.Value.X, anchor.Value.Y, anchor.Value.Z);
             }
 
             callout.MultipleLeaders = false;

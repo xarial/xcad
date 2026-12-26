@@ -21,7 +21,7 @@ namespace Xarial.XCad.Toolkit.Blazor.Controls
     /// <see cref="Microsoft.AspNetCore.Components.IComponent"/> (it's a real Razor component,
     /// typically a .razor file) and <see cref="IXCustomControl"/>
     /// </summary>
-    public class BlazorPropertyManagerPageCustomControl : BlazorPropertyManagerPageControl<object>
+    internal class BlazorPropertyManagerPageCustomControl : BlazorPropertyManagerPageControl<object>
     {
         protected override event ControlValueChangedDelegate<object> ValueChanged;
 
@@ -46,26 +46,29 @@ namespace Xarial.XCad.Toolkit.Blazor.Controls
             }
         }
 
+        /// <summary>
+        /// Connects the rendered component and assigns the current value to it
+        /// </summary>
+        /// <param name="instance">Rendered component</param>
         internal void AttachInstance(IXCustomControl instance)
         {
+            if (instance == null)
+            {
+                throw new ArgumentNullException(nameof(instance));
+            }
+
             if (!ReferenceEquals(m_Instance, instance))
             {
-                if (m_Instance != null)
-                {
-                    m_Instance.ValueChanged -= OnInstanceValueChanged;
-                }
+                DetachInstance(m_Instance);
 
                 m_Instance = instance;
+                m_Instance.ValueChanged += OnInstanceValueChanged;
 
-                if (m_Instance != null)
+                if (m_HasPendingValue)
                 {
-                    m_Instance.ValueChanged += OnInstanceValueChanged;
-
-                    if (m_HasPendingValue)
-                    {
-                        m_Instance.Value = m_PendingValue;
-                        m_HasPendingValue = false;
-                    }
+                    m_Instance.Value = m_PendingValue;
+                    m_PendingValue = null;
+                    m_HasPendingValue = false;
                 }
             }
 
@@ -75,6 +78,24 @@ namespace Xarial.XCad.Toolkit.Blazor.Controls
                 {
                     m_Instance.SetMetadata(md.Value);
                 }
+            }
+        }
+
+        /// <summary>
+        /// Disconnects the component which is no longer rendered (e.g. page is closed, control is hidden or another tab is activated)
+        /// </summary>
+        /// <param name="instance">Component to disconnect</param>
+        /// <remarks>Value is preserved and assigned to the next component. Component which is not currently attached is ignored</remarks>
+        internal void DetachInstance(IXCustomControl instance)
+        {
+            if (instance != null && ReferenceEquals(m_Instance, instance))
+            {
+                m_Instance.ValueChanged -= OnInstanceValueChanged;
+
+                m_PendingValue = m_Instance.Value;
+                m_HasPendingValue = true;
+
+                m_Instance = null;
             }
         }
 

@@ -159,6 +159,11 @@ namespace Xarial.XCad.SolidWorks.Sketch
 
         private ISketchPoint CreatePoint(CancellationToken cancellationToken)
         {
+            if (!m_Creator.CachedProperties.Has<Point>(nameof(Coordinate)))
+            {
+                throw new NullReferenceException("Coordinate of the point is not specified");
+            }
+
             using (var editor = !m_OwnerSketch.IsEditing ? m_OwnerSketch.Edit() : null)
             {
                 var pt = m_SketchMgr.CreatePoint(Coordinate.X, Coordinate.Y, Coordinate.Z);

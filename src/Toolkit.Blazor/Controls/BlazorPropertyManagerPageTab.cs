@@ -16,7 +16,7 @@ namespace Xarial.XCad.Toolkit.Blazor.Controls
     /// <summary>
     /// Rendered as a tab page within the parent's tab strip
     /// </summary>
-    public class BlazorPropertyManagerPageTab : Group, IBlazorPropertyManagerPageControlsHost
+    internal class BlazorPropertyManagerPageTab : Group, IBlazorPropertyManagerPageControlsHost
     {
         public event Action Invalidated;
 

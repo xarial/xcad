@@ -18,7 +18,7 @@ namespace Xarial.XCad.Toolkit.Blazor.Controls
     /// <summary>
     /// Root container of the page
     /// </summary>
-    public class BlazorPropertyManagerPagePage : Page, IBlazorPropertyManagerPageControlsHost
+    internal class BlazorPropertyManagerPagePage : Page, IBlazorPropertyManagerPageControlsHost
     {
         public event Action Invalidated;
 

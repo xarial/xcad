@@ -104,6 +104,14 @@ namespace Xarial.XCad.SolidWorks.Geometry.Primitives
 
         protected override ISwTempBody[] CreateBodies(CancellationToken cancellationToken) 
             => throw new NotImplementedException();
+
+        protected void ValidateDirection()
+        {
+            if (!m_Creator.CachedProperties.Has<Vector>(nameof(Direction)))
+            {
+                throw new NullReferenceException("Direction of the extrusion is not specified");
+            }
+        }
     }
 
     internal class SwTempSolidExtrusion : SwTempExtrusion, ISwTempSolidExtrusion
@@ -115,6 +123,8 @@ namespace Xarial.XCad.SolidWorks.Geometry.Primitives
 
         protected override ISwTempBody[] CreateBodies(CancellationToken cancellationToken)
         {
+            ValidateDirection();
+
             var dir = m_MathUtils.CreateVector(Direction.ToArray()) as MathVector;
 
             var bodies = new List<ISwTempBody>();
@@ -173,6 +183,8 @@ namespace Xarial.XCad.SolidWorks.Geometry.Primitives
 
         protected override ISwTempBody[] CreateBodies(CancellationToken cancellationToken)
         {
+            ValidateDirection();
+
             var bodies = new List<ISwTempBody>();
 
             var length = Depth;

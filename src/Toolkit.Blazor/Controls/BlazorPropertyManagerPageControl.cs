@@ -14,7 +14,7 @@ using Xarial.XCad.Utils.PageBuilder.PageElements;
 
 namespace Xarial.XCad.Toolkit.Blazor.Controls
 {
-    public abstract class BlazorPropertyManagerPageControl<TVal> : Control<TVal>, IBlazorPropertyManagerPageControl
+    internal abstract class BlazorPropertyManagerPageControl<TVal> : Control<TVal>, IBlazorPropertyManagerPageControl, IBlazorPropertyManagerPageBubbleHost
     {
         /// <inheritdoc/>
         public event Action Invalidated;
@@ -27,6 +27,11 @@ namespace Xarial.XCad.Toolkit.Blazor.Controls
 
         /// <inheritdoc/>
         public string Label { get; }
+
+        /// <summary>
+        /// Message displayed with <see cref="ShowTooltip"/> or null
+        /// </summary>
+        public BlazorPropertyManagerPageBubble Bubble { get; private set; }
 
         private bool m_Enabled;
         private bool m_Visible;
@@ -87,6 +92,20 @@ namespace Xarial.XCad.Toolkit.Blazor.Controls
         /// <inheritdoc/>
         public override void ShowTooltip(string title, string msg)
         {
+            Bubble = new BlazorPropertyManagerPageBubble(title, msg);
+            NotifyInvalidated();
+        }
+
+        /// <summary>
+        /// Hides the message displayed with <see cref="ShowTooltip"/>
+        /// </summary>
+        public void HideBubble()
+        {
+            if (Bubble != null)
+            {
+                Bubble = null;
+                NotifyInvalidated();
+            }
         }
 
         /// <summary>

@@ -33,6 +33,12 @@ namespace Xarial.XCad.Documents
         event ClearSelectionDelegate ClearSelection;
 
         /// <summary>
+        /// Raised when the user picks the object in the view or in the tree, before the selection is changed
+        /// </summary>
+        /// <remarks>Also raised for the objects which are already selected. Not raised for the objects selected from the API</remarks>
+        event SubmitSelectionDelegate SubmitSelection;
+
+        /// <summary>
         /// Clears all current selections
         /// </summary>
         void Clear();

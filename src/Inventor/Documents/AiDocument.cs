@@ -150,7 +150,7 @@ namespace Xarial.XCad.Inventor.Documents
             {
                 if (IsCommitted)
                 {
-                    throw new NotSupportedException();
+                    return Document.Views.Count > 0 ? DocumentState_e.Default : DocumentState_e.Hidden;
                 }
                 else
                 {

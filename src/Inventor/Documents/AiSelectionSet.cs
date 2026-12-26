@@ -16,7 +16,9 @@ using System.Threading.Tasks;
 using Xarial.XCad.Base;
 using Xarial.XCad.Documents;
 using Xarial.XCad.Documents.Delegates;
+using Xarial.XCad.Documents.Structures;
 using Xarial.XCad.Graphics;
+using Xarial.XCad.Inventor.Utils;
 
 namespace Xarial.XCad.Inventor.Documents
 {
@@ -54,16 +56,45 @@ namespace Xarial.XCad.Inventor.Documents
             }
         }
 
+        public event SubmitSelectionDelegate SubmitSelection
+        {
+            add
+            {
+                if (m_SubmitSelection == null)
+                {
+                    m_UserInputEvents = m_Doc.OwnerApplication.Application.CommandManager.UserInputEvents;
+                    m_UserInputEvents.OnSelect += OnUserSelect;
+                }
+
+                m_SubmitSelection += value;
+            }
+            remove
+            {
+                m_SubmitSelection -= value;
+
+                if (m_SubmitSelection == null && m_UserInputEvents != null)
+                {
+                    m_UserInputEvents.OnSelect -= OnUserSelect;
+                    m_UserInputEvents = null;
+                }
+            }
+        }
+
         private NewSelectionDelegate m_NewSelection;
         private ClearSelectionDelegate m_ClearSelection;
+        private SubmitSelectionDelegate m_SubmitSelection;
+
+        private UserInputEvents m_UserInputEvents;
 
         private readonly AiDocument m_Doc;
+        private readonly IEqualityComparer<Document> m_DocumentEqualityComparer;
 
         private SelectSet SelectSet => m_Doc.Document.SelectSet;
 
         internal AiSelectionSet(AiDocument doc) 
         {
             m_Doc = doc;
+            m_DocumentEqualityComparer = new AiDocumentPointerEqualityComparer();
         }
 
         public void AddRange(IEnumerable<IXSelObject> ents, CancellationToken cancellationToken)
@@ -141,7 +172,53 @@ namespace Xarial.XCad.Inventor.Documents
         {
             if (m_NewSelection == null && m_ClearSelection == null)
             {
-                m_Doc.Document.DocumentEvents.OnChangeSelectSet -= OnChangeSelectSet;
+                try
+                {
+                    m_Doc.Document.DocumentEvents.OnChangeSelectSet -= OnChangeSelectSet;
+                }
+                catch (Exception ex)
+                {
+                    m_Doc.OwnerApplication.Logger.Log(ex);
+                }
+            }
+        }
+
+        private void OnUserSelect(ObjectsEnumerator justSelectedEntities, ref ObjectCollection moreSelectedEntities,
+            SelectionDeviceEnum selectionDevice, Point modelPosition, Point2d viewPosition, View view)
+        {
+            try
+            {
+                if (m_DocumentEqualityComparer.Equals(m_Doc.OwnerApplication.Application.ActiveDocument, m_Doc.Document))
+                {
+                    foreach (var disp in justSelectedEntities.Cast<object>().ToArray())
+                    {
+                        SubmitObject(disp);
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                m_Doc.OwnerApplication.Logger.Log(ex);
+            }
+        }
+
+        private void SubmitObject(object disp)
+        {
+            var obj = m_Doc.OwnerApplication.CreateObjectFromDispatch<AiSelObject>(disp, m_Doc);
+            var isSelected = obj.IsSelected;
+
+            if (isSelected)
+            {
+                SelectSet.Remove(disp);
+            }
+
+            var args = new SubmitSelectionArguments(Array.Empty<IXSelObject>());
+
+            m_SubmitSelection?.Invoke(m_Doc, obj, args);
+
+            if (!args.Cancel && isSelected)
+            {
+                obj.Select(true);
             }
         }
 

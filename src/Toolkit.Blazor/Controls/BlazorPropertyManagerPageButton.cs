@@ -12,7 +12,7 @@ using Xarial.XCad.Utils.PageBuilder.PageElements;
 
 namespace Xarial.XCad.Toolkit.Blazor.Controls
 {
-    public class BlazorPropertyManagerPageButton : BlazorPropertyManagerPageControl<Action>
+    internal class BlazorPropertyManagerPageButton : BlazorPropertyManagerPageControl<Action>
     {
         protected override event ControlValueChangedDelegate<Action> ValueChanged;
 

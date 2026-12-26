@@ -81,7 +81,7 @@ namespace Xarial.XCad.SolidWorks
             }
         }
 
-        protected virtual bool IsSameDispatch(object disp)
+        protected internal virtual bool IsSameDispatch(object disp)
             => OwnerApplication.Sw.IsSame(disp, Dispatch) == (int)swObjectEquality.swObjectSame;
     }
 }

@@ -14,10 +14,15 @@
 
   <ItemGroup>
     <ProjectReference Include="..\..\src\Toolkit\Toolkit.csproj" />
+    <ProjectReference Include="..\..\src\Toolkit.Windows\Toolkit.Windows.csproj" />
   </ItemGroup>
 
   <ItemGroup>
     <Reference Include="System.Windows.Forms" />
+    <Reference Include="PresentationCore" />
+    <Reference Include="PresentationFramework" />
+    <Reference Include="System.Xaml" />
+    <Reference Include="WindowsBase" />
   </ItemGroup>
 
 </Project>

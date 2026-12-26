@@ -232,7 +232,7 @@ namespace Xarial.XCad.SwDocumentManager.Annotations
 
         public virtual IXTableRowRepository Rows => new SwDmTableRowRepository(this);
 
-        public XCad.Geometry.Structures.Point Position { get => throw new NotImplementedException(); set => throw new NotImplementedException(); }
+        public XCad.Geometry.Structures.Point? Position { get => throw new NotImplementedException(); set => throw new NotImplementedException(); }
         public IFont Font { get => throw new NotImplementedException(); set => throw new NotImplementedException(); }
         public Color? Color { get => throw new NotImplementedException(); set => throw new NotImplementedException(); }
         public IXLayer Layer { get => throw new NotImplementedException(); set => throw new NotImplementedException(); }

@@ -24,7 +24,7 @@ namespace Xarial.XCad.Inventor
         {
         }
 
-        public bool IsSelected => throw new NotImplementedException();
+        public bool IsSelected => OwnerDocument.Document.SelectSet.Cast<object>().Any(d => d == Dispatch);
 
         public void Delete()
         {

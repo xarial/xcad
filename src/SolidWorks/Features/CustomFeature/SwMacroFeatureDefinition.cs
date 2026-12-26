@@ -362,7 +362,7 @@ namespace Xarial.XCad.SolidWorks.Features.CustomFeature
         #endregion Overrides
 
         /// <inheritdoc/>
-        public void AlignDimension(IXDimension dim, Point[] pts, Vector dir, Vector extDir)
+        public void AlignDimension(IXDimension dim, Point[] pts, Vector? dir, Vector? extDir)
         {
             if (pts != null)
             {
@@ -379,15 +379,15 @@ namespace Xarial.XCad.SolidWorks.Features.CustomFeature
 
             var refPts = pts.Select(p => m_MathUtilsLazy.Value.CreatePoint(p.ToArray()) as IMathPoint).ToArray();
 
-            if (dir != null)
+            if (dir.HasValue)
             {
-                var dimDirVec = m_MathUtilsLazy.Value.CreateVector(dir.ToArray()) as MathVector;
+                var dimDirVec = m_MathUtilsLazy.Value.CreateVector(dir.Value.ToArray()) as MathVector;
                 ((SwDimension)dim).Dimension.DimensionLineDirection = dimDirVec;
             }
 
-            if (extDir != null)
+            if (extDir.HasValue)
             {
-                var extDirVec = m_MathUtilsLazy.Value.CreateVector(extDir.ToArray()) as MathVector;
+                var extDirVec = m_MathUtilsLazy.Value.CreateVector(extDir.Value.ToArray()) as MathVector;
                 ((SwDimension)dim).Dimension.ExtensionLineDirection = extDirVec;
             }
 

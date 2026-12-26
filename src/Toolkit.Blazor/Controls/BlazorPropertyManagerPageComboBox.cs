@@ -25,7 +25,7 @@ namespace Xarial.XCad.Toolkit.Blazor.Controls
         void SetSelectedItemFromUi(ItemsControlItem item);
     }
 
-    public class BlazorPropertyManagerPageComboBox<TVal> : BlazorPropertyManagerPageItemsSourceControl<TVal>, IBlazorComboBoxControl
+    internal class BlazorPropertyManagerPageComboBox<TVal> : BlazorPropertyManagerPageItemsSourceControl<TVal>, IBlazorComboBoxControl
     {
         private class ComboBoxItemsControlManager : ItemsControlManager<TVal>
         {

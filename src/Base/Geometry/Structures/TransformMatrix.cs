@@ -16,7 +16,7 @@ namespace Xarial.XCad.Geometry.Structures
     /// </summary>
     public class TransformMatrix
     {
-        private static double GetMaterixElementAtIndex(double[] matrix, int index)
+        private static double GetMatrixElementAtIndex(double[] matrix, int index)
         {
             if (matrix == null)
             {
@@ -363,10 +363,10 @@ namespace Xarial.XCad.Geometry.Structures
         /// </summary>
         /// <param name="matrix">Array of 16 elements</param>
         public TransformMatrix(double[] matrix) :
-            this(GetMaterixElementAtIndex(matrix, 0), GetMaterixElementAtIndex(matrix, 1), GetMaterixElementAtIndex(matrix, 2), GetMaterixElementAtIndex(matrix, 3),
-                GetMaterixElementAtIndex(matrix, 4), GetMaterixElementAtIndex(matrix, 5), GetMaterixElementAtIndex(matrix, 6), GetMaterixElementAtIndex(matrix, 7),
-                GetMaterixElementAtIndex(matrix, 8), GetMaterixElementAtIndex(matrix, 9), GetMaterixElementAtIndex(matrix, 10), GetMaterixElementAtIndex(matrix, 11),
-                GetMaterixElementAtIndex(matrix, 12), GetMaterixElementAtIndex(matrix, 13), GetMaterixElementAtIndex(matrix, 14), GetMaterixElementAtIndex(matrix, 15))
+            this(GetMatrixElementAtIndex(matrix, 0), GetMatrixElementAtIndex(matrix, 1), GetMatrixElementAtIndex(matrix, 2), GetMatrixElementAtIndex(matrix, 3),
+                GetMatrixElementAtIndex(matrix, 4), GetMatrixElementAtIndex(matrix, 5), GetMatrixElementAtIndex(matrix, 6), GetMatrixElementAtIndex(matrix, 7),
+                GetMatrixElementAtIndex(matrix, 8), GetMatrixElementAtIndex(matrix, 9), GetMatrixElementAtIndex(matrix, 10), GetMatrixElementAtIndex(matrix, 11),
+                GetMatrixElementAtIndex(matrix, 12), GetMatrixElementAtIndex(matrix, 13), GetMatrixElementAtIndex(matrix, 14), GetMatrixElementAtIndex(matrix, 15))
         {
         }
 

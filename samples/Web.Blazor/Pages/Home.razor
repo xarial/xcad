@@ -1,5 +1,6 @@
 @page "/"
 @using Web.Blazor.Models
+@using Xarial.XCad.Toolkit.Blazor.Demo.Controls
 @using Xarial.XCad.UI.PropertyPage.Enums
 @using Xarial.XCad.UI.PropertyPage.Structures
 @inject IServiceProvider Services
@@ -10,10 +11,10 @@
 
     <div class="demo-actions">
         <button @onclick="OpenAsPopup">Open As Popup</button>
-        <button @onclick="ToggleEmbedded">@(m_ShowEmbedded ? "Hide Embedded Panel" : "Show Embedded Panel")</button>
+        <button @onclick="ToggleEmbedded">@(m_EmbeddedPage.IsOpen ? "Hide Embedded Panel" : "Show Embedded Panel")</button>
     </div>
 
-    @if (m_ShowEmbedded)
+    @if (m_EmbeddedPage.IsOpen)
     {
         <div class="demo-embedded-panel">
             <PropertyPageView TModel="SampleData" Page="m_EmbeddedPage" />
@@ -21,28 +22,29 @@
     }
 </div>
 
+<ModelView Document="m_App.Documents.Active" />
+
 <PropertyPageDialog TModel="SampleData" Page="m_PopupPage" />
 
 @code {
 
+    private readonly TestApplication m_App = new();
     private readonly SampleData m_PopupModel = new();
     private readonly SampleData m_EmbeddedModel = new();
 
     private BlazorPropertyManagerPage<SampleData> m_PopupPage;
     private BlazorPropertyManagerPage<SampleData> m_EmbeddedPage;
 
-    private bool m_ShowEmbedded;
-
     protected override void OnInitialized()
     {
-        m_PopupPage = new BlazorPropertyManagerPage<SampleData>(null, Services);
+        m_PopupPage = new BlazorPropertyManagerPage<SampleData>(m_App, Services);
         m_PopupPage.DataChanged += OnPopupChanged;
         m_PopupPage.Closing += OnPageClosing;
         m_PopupPage.Closed += OnPageClosed;
 
-        m_EmbeddedPage = new BlazorPropertyManagerPage<SampleData>(null, Services);
+        m_EmbeddedPage = new BlazorPropertyManagerPage<SampleData>(m_App, Services);
         m_EmbeddedPage.DataChanged += OnEmbeddedDataChanged;
-        m_EmbeddedPage.Show(m_EmbeddedModel);
+        m_EmbeddedPage.Closed += OnEmbeddedPageClosed;
     }
 
     private void OpenAsPopup()
@@ -52,11 +54,23 @@
 
     private void ToggleEmbedded()
     {
-        m_ShowEmbedded = !m_ShowEmbedded;
+        if (m_EmbeddedPage.IsOpen)
+        {
+            m_EmbeddedPage.Close(true);
+        }
+        else
+        {
+            m_EmbeddedPage.Show(m_EmbeddedModel);
+        }
     }
 
     private void OnEmbeddedDataChanged()
     {
+    }
+
+    private void OnEmbeddedPageClosed(PageCloseReasons_e reason)
+    {
+        InvokeAsync(StateHasChanged);
     }
 
     private void OnPopupChanged()

@@ -17,7 +17,7 @@ namespace Xarial.XCad.Toolkit.Blazor.Constructors
     [DefaultType(typeof(double))]
     [DefaultType(typeof(decimal))]
     [DefaultType(typeof(float))]
-    public class BlazorPropertyManagerPageNumberBoxConstructor
+    internal class BlazorPropertyManagerPageNumberBoxConstructor
         : BlazorPropertyManagerPageBaseControlConstructor<BlazorPropertyManagerPageNumberBox>
     {
         public BlazorPropertyManagerPageNumberBoxConstructor(IXApplication app) : base(app)

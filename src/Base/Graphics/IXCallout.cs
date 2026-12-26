@@ -54,12 +54,14 @@ namespace Xarial.XCad.Graphics
         /// <summary>
         /// Location of the callout box
         /// </summary>
-        Point Location { get; set; }
+        /// <remarks>Null if the location of the not committed callout is not specified, default location is used in this case</remarks>
+        Point? Location { get; set; }
 
         /// <summary>
         /// Anchor point (attachment) of this callout
         /// </summary>
-        Point Anchor { get; set; }
+        /// <remarks>Null if the anchor of the not committed callout is not specified, anchor is required for the callouts in SOLIDWORKS</remarks>
+        Point? Anchor { get; set; }
     }
 
     /// <summary>

@@ -154,22 +154,19 @@ namespace Xarial.XCad.SolidWorks.Geometry.Curves
 
         public Point FindClosestPoint(Point point)
         {
-            Point resPt = null;
+            Point? resPt = null;
 
             foreach (var curve in Curves) 
             {
                 var thisPt = new Point(((double[])curve.GetClosestPointOn(point.X, point.Y, point.Z)).Take(3).ToArray());
 
-                if (resPt != null)
+                if (resPt == null || (thisPt - point).GetLength() < (resPt.Value - point).GetLength())
                 {
-                    if ((thisPt - point).GetLength() < (resPt - point).GetLength())
-                    {
-                        resPt = thisPt;
-                    }
+                    resPt = thisPt;
                 }
             }
 
-            return resPt;
+            return resPt.Value;
         }
 
         public double CalculateUParameter(Point point)

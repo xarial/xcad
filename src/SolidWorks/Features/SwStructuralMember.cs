@@ -387,7 +387,7 @@ namespace Xarial.XCad.SolidWorks.Features
             }
         }
 
-        private Vector GetAlignment(IStructuralMemberGroup grp, out swMirrorProfileOrAlignmentAxis_e? alignAxis) 
+        private Vector? GetAlignment(IStructuralMemberGroup grp, out swMirrorProfileOrAlignmentAxis_e? alignAxis) 
         {
             var alignmentVectEnt = grp.AlignmentVector;
 
@@ -429,7 +429,7 @@ namespace Xarial.XCad.SolidWorks.Features
             }
         }
 
-        private TransformMatrix GetInitialProfileLocation(ISwSketchLine line, Vector alignment,
+        private TransformMatrix GetInitialProfileLocation(ISwSketchLine line, Vector? alignment,
             swMirrorProfileOrAlignmentAxis_e? alignAxis,
             double profileAngle, swMirrorProfileOrAlignmentAxis_e? mirror)
         {
@@ -455,7 +455,7 @@ namespace Xarial.XCad.SolidWorks.Features
                     //Profiles for the segments on 2D sketch are automatically aligned with the sketch coordinate system
                     alignment = new Vector(-1, 0, 0) * sketchTransform;
 
-                    if (alignment.IsParallel(dir)) 
+                    if (alignment.Value.IsParallel(dir)) 
                     {
                         alignment = new Vector(0, -1, 0) * sketchTransform;
                     }
@@ -467,13 +467,18 @@ namespace Xarial.XCad.SolidWorks.Features
             var angle = baselineZ.GetAngle(dir);
             var rotVect = baselineZ.Cross(dir);
 
+            if (rotVect.GetLength() == 0)
+            {
+                rotVect = baselineZ.CreateAnyPerpendicular();
+            }
+
             //finding the transform to align the direction of the line to be a z-axis
             var transform = TransformMatrix.CreateFromRotationAroundAxis(rotVect, angle, new Point(0, 0, 0))
                     * TransformMatrix.CreateFromTranslation(startCoord.ToVector());
 
             if (alignment != null) 
             {
-                if (dir.IsParallel(alignment)) 
+                if (dir.IsParallel(alignment.Value)) 
                 {
                     throw new Exception("Alignment cannot be parallel to direction segment");
                 }
@@ -482,7 +487,7 @@ namespace Xarial.XCad.SolidWorks.Features
 
                 var alignmentPlane = new Plane(startCoord, dir, curAlignmentVec);
 
-                var alignmentAngle = curAlignmentVec.GetAngleOnPlane(alignment, alignmentPlane);
+                var alignmentAngle = curAlignmentVec.GetAngleOnPlane(alignment.Value, alignmentPlane);
 
                 switch (alignAxis) 
                 {

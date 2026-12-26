@@ -55,7 +55,7 @@ namespace Xarial.XCad.SolidWorks.Geometry.Surfaces
             }
             else
             {
-                projectedPoint = null;
+                projectedPoint = default;
                 return false;
             }
         }
@@ -74,11 +74,6 @@ namespace Xarial.XCad.SolidWorks.Geometry.Surfaces
 
         public Vector CalculateNormalAtPoint(Point point)
         {
-            if (point == null) 
-            {
-                throw new ArgumentNullException(nameof(point));
-            }
-
             var evalData = (double[])Surface.EvaluateAtPoint(point.X, point.Y, point.Z);
 
             if (evalData != null)

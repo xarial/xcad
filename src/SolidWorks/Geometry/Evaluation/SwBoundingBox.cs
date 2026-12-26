@@ -307,7 +307,7 @@ namespace Xarial.XCad.SolidWorks.Geometry.Evaluation
             var curDist = double.MinValue;
 
             var pt1Coord = new Point(pt1.X, pt1.Y, pt1.Z);
-            Point pt2Coord = null;
+            Point? pt2Coord = null;
 
             for (int i = 1; i < points.Length; i++)
             {
@@ -322,7 +322,7 @@ namespace Xarial.XCad.SolidWorks.Geometry.Evaluation
                 }
             }
 
-            var centerPt = new Point((pt1Coord.X + pt2Coord.X) / 2, (pt1Coord.Y + pt2Coord.Y) / 2, (pt1Coord.Z + pt2Coord.Z) / 2);
+            var centerPt = new Point((pt1Coord.X + pt2Coord.Value.X) / 2, (pt1Coord.Y + pt2Coord.Value.Y) / 2, (pt1Coord.Z + pt2Coord.Value.Z) / 2);
 
             var axesLines = lines.Where(l => l.GetStartPoint2() == pt1 || l.GetEndPoint2() == pt1).ToArray();
 

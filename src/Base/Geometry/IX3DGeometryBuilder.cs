@@ -52,5 +52,11 @@ namespace Xarial.XCad.Geometry
         /// </summary>
         /// <returns>Knit template</returns>
         public static IXKnit PreCreateKnit(this IX3DGeometryBuilder geomBuilder) => geomBuilder.PreCreate<IXKnit>();
+
+        /// <summary>
+        /// Creates a template of the body from the mesh
+        /// </summary>
+        /// <returns>Mesh template</returns>
+        public static IXMeshPrimitive PreCreateMesh(this IX3DGeometryBuilder geomBuilder) => geomBuilder.PreCreate<IXMeshPrimitive>();
     }
 }

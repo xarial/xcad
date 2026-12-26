@@ -297,12 +297,12 @@ namespace Xarial.XCad.SolidWorks.Graphics
 
         private IDragArrowManipulator CreateDragArrow(CancellationToken cancellationToken)
         {
-            if (Origin == null) 
+            if (!m_Creator.CachedProperties.Has<Point>(nameof(Origin)))
             {
                 throw new NullReferenceException("Origin is not specified");
             }
 
-            if (Direction == null)
+            if (!m_Creator.CachedProperties.Has<Vector>(nameof(Direction)))
             {
                 throw new NullReferenceException("Direction is not specified");
             }

@@ -10,7 +10,7 @@ using Xarial.XCad.Utils.PageBuilder.Constructors;
 
 namespace Xarial.XCad.Toolkit.Blazor.Constructors
 {
-    public abstract class BlazorPropertyManagerPageBaseControlConstructor<TControl>
+    internal abstract class BlazorPropertyManagerPageBaseControlConstructor<TControl>
         : ControlConstructor<TControl, BlazorPropertyManagerPageGroup, BlazorPropertyManagerPagePage>
         where TControl : IBlazorPropertyManagerPageControl
     {

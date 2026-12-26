@@ -492,7 +492,7 @@ namespace Xarial.XCad.SolidWorks.Features
         public XCad.Geometry.Structures.Point FindClosestPoint(XCad.Geometry.Structures.Point point)
             => throw new NotSupportedException();
 
-        protected override bool IsSameDispatch(object disp)
+        protected internal override bool IsSameDispatch(object disp)
         {
             if (OwnerApplication.Sw.IsSame(disp, Dispatch) == (int)swObjectEquality.swObjectSame)
             {

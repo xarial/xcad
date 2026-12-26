@@ -22,11 +22,17 @@ namespace Xarial.XCad.SolidWorks.Geometry.Curves
 
     internal class SwPoint : SwObject, ISwPoint
     {
+        private Point? m_Coordinate;
+
         internal SwPoint(object disp, SwDocument doc, SwApplication app) : base(disp, doc, app)
         {
         }
 
-        public Point Coordinate { get; set; }
+        public Point Coordinate
+        {
+            get => m_Coordinate ?? throw new NullReferenceException("Coordinate of the point is not specified");
+            set => m_Coordinate = value;
+        }
 
         public override bool IsCommitted => true;
 

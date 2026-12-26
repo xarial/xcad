@@ -97,13 +97,13 @@ namespace Xarial.XCad.Geometry.Structures
                 }
                 else
                 {
-                    point = null;
+                    point = default;
                     return false;
                 }
             }
             else
             {
-                point = null;
+                point = default;
                 return false;
             }
         }

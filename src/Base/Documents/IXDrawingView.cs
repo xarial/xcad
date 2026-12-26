@@ -83,7 +83,8 @@ namespace Xarial.XCad.Documents
         /// <summary>
         /// Location of this drawing view center
         /// </summary>
-        Point Location { get; set; }
+        /// <remarks>Null if the location of the not committed view is not specified, default location is used in this case</remarks>
+        Point? Location { get; set; }
 
         /// <summary>
         /// Represents scale of this drawing view
