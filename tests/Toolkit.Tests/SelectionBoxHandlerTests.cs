@@ -18,7 +18,7 @@ using Xarial.XCad.Documents.Enums;
 using Xarial.XCad.Documents.Structures;
 using Xarial.XCad.Features;
 using Xarial.XCad.Geometry;
-using Xarial.XCad.Toolkit.PageBuilder.Internal;
+using Xarial.XCad.Toolkit.PageBuilder.Controls;
 using Xarial.XCad.UI.PropertyPage.Attributes;
 using Xarial.XCad.UI.PropertyPage.Base;
 using Xarial.XCad.UI.PropertyPage.Services;

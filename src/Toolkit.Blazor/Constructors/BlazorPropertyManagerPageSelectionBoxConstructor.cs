@@ -7,7 +7,7 @@
 
 using System.Collections.Generic;
 using Xarial.XCad.Toolkit.Blazor.Controls;
-using Xarial.XCad.Toolkit.PageBuilder.Internal;
+using Xarial.XCad.Toolkit.PageBuilder.Controls;
 using Xarial.XCad.UI.PropertyPage.Base;
 using Xarial.XCad.Utils.PageBuilder.Attributes;
 using Xarial.XCad.Utils.PageBuilder.Base;

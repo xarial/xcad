@@ -14,6 +14,7 @@ using System.Threading;
 using Xarial.XCad.Documents;
 using Xarial.XCad.Documents.Enums;
 using Xarial.XCad.Documents.Structures;
+using Xarial.XCad.Toolkit.PageBuilder.Controls;
 
 namespace Xarial.XCad.Toolkit.PageBuilder.Internal
 {

@@ -12,12 +12,13 @@ using System.IO;
 using System.Linq;
 using Xarial.XCad.Base;
 using Xarial.XCad.Toolkit.PageBuilder.Constructors;
+using Xarial.XCad.Toolkit.PageBuilder.Internal;
 using Xarial.XCad.UI.PropertyPage.Attributes;
 using Xarial.XCad.UI.PropertyPage.Services;
 using Xarial.XCad.UI.PropertyPage.Structures;
 using Xarial.XCad.Utils.PageBuilder.Base;
 
-namespace Xarial.XCad.Toolkit.PageBuilder.Internal
+namespace Xarial.XCad.Toolkit.PageBuilder.Controls
 {
     /// <summary>
     /// Objects of the selection box
@@ -26,22 +27,22 @@ namespace Xarial.XCad.Toolkit.PageBuilder.Internal
     /// Shared by the selection boxes which are not provided by the CAD system. Box keeps its objects and selects them in <see cref="Documents.IXDocument.Selections"/>.
     /// Selection mark, style and color of <see cref="SelectionBoxOptionsAttribute"/> are not used
     /// </remarks>
-    internal class SelectionBoxHandler
+    public class SelectionBoxHandler
     {
         /// <summary>
         /// Objects in the order of the selection
         /// </summary>
-        internal IReadOnlyList<IXSelObject> Items { get; private set; }
+        public IReadOnlyList<IXSelObject> Items { get; private set; }
 
         /// <summary>
         /// True if the objects picked by the user are added to this box
         /// </summary>
-        internal bool IsActive => m_IsOpen && ReferenceEquals(m_Host.Active, this);
+        public bool IsActive => m_IsOpen && ReferenceEquals(m_Host.Active, this);
 
         /// <summary>
         /// Value of the property bound to this box
         /// </summary>
-        internal object Value { get; private set; }
+        public object Value { get; private set; }
 
         private readonly SelectionBoxHost m_Host;
         private readonly ISelectionBoxControl m_Control;
@@ -64,7 +65,7 @@ namespace Xarial.XCad.Toolkit.PageBuilder.Internal
         /// <param name="control">Control which displays this box</param>
         /// <param name="pageBoxes">All boxes of the page</param>
         /// <param name="atts">Attributes of the control</param>
-        internal SelectionBoxHandler(IXApplication app, ISelectionBoxControl control, IReadOnlyList<SelectionBoxHandler> pageBoxes, IAttributeSet atts)
+        public SelectionBoxHandler(IXApplication app, ISelectionBoxControl control, IReadOnlyList<SelectionBoxHandler> pageBoxes, IAttributeSet atts)
         {
             m_Host = SelectionBoxHost.Get(app);
             m_Control = control;
@@ -90,7 +91,7 @@ namespace Xarial.XCad.Toolkit.PageBuilder.Internal
         /// <summary>
         /// Starts the selection when the page is opened
         /// </summary>
-        internal void Open()
+        public void Open()
         {
             if (!m_IsOpen)
             {
@@ -111,7 +112,7 @@ namespace Xarial.XCad.Toolkit.PageBuilder.Internal
         /// <summary>
         /// Deselects the objects when the page is closed
         /// </summary>
-        internal void Close()
+        public void Close()
         {
             if (m_IsOpen)
             {
@@ -133,7 +134,7 @@ namespace Xarial.XCad.Toolkit.PageBuilder.Internal
         /// Replaces the objects with the objects of the value
         /// </summary>
         /// <param name="value">Object or collection of objects</param>
-        internal void SetValue(object value)
+        public void SetValue(object value)
         {
             var objects = (m_IsMultiple && value is IEnumerable items ? items.OfType<IXSelObject>() : new object[] { value }.OfType<IXSelObject>()).ToArray();
 
@@ -152,7 +153,7 @@ namespace Xarial.XCad.Toolkit.PageBuilder.Internal
         /// <summary>
         /// Activates this box
         /// </summary>
-        internal void Focus()
+        public void Focus()
         {
             if (m_IsOpen && m_Control.Enabled && m_Control.Visible)
             {
@@ -163,7 +164,7 @@ namespace Xarial.XCad.Toolkit.PageBuilder.Internal
         /// <summary>
         /// Removes the object from this box
         /// </summary>
-        internal void Remove(IXSelObject obj)
+        public void Remove(IXSelObject obj)
         {
             var items = Items.ToList();
             var index = items.FindIndex(i => IsSame(i, obj));
@@ -237,7 +238,7 @@ namespace Xarial.XCad.Toolkit.PageBuilder.Internal
         /// <summary>
         /// Returns the text of the object displayed to the user
         /// </summary>
-        internal string GetText(IXSelObject obj)
+        public string GetText(IXSelObject obj)
         {
             var text = m_CustomTexts.FirstOrDefault(t => IsSame(t.Key, obj)).Value;
             return string.IsNullOrEmpty(text) ? GetDefaultText(obj) : text;

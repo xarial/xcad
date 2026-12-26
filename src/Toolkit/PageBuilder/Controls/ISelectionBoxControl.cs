@@ -7,12 +7,12 @@
 
 using Xarial.XCad.UI.PropertyPage.Base;
 
-namespace Xarial.XCad.Toolkit.PageBuilder.Internal
+namespace Xarial.XCad.Toolkit.PageBuilder.Controls
 {
     /// <summary>
     /// Control which displays the objects of <see cref="SelectionBoxHandler"/>
     /// </summary>
-    internal interface ISelectionBoxControl : IControl
+    public interface ISelectionBoxControl : IControl
     {
         /// <summary>
         /// Hides the message displayed with <see cref="IControl.ShowTooltip"/>

@@ -10,7 +10,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Windows;
 using System.Windows.Input;
-using Xarial.XCad.Toolkit.PageBuilder.Internal;
+using Xarial.XCad.Toolkit.PageBuilder.Controls;
 using Xarial.XCad.Toolkit.Services;
 using Xarial.XCad.Toolkit.Windows.UI.PropertyPage.Toolkit.Templates;
 using Xarial.XCad.Toolkit.Windows.UI.Wpf;

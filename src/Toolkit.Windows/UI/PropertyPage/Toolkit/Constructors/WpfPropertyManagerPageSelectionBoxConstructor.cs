@@ -6,7 +6,7 @@
 //*********************************************************************
 
 using System.Collections.Generic;
-using Xarial.XCad.Toolkit.PageBuilder.Internal;
+using Xarial.XCad.Toolkit.PageBuilder.Controls;
 using Xarial.XCad.Toolkit.Services;
 using Xarial.XCad.Toolkit.Windows.UI.PropertyPage.Toolkit.Controls;
 using Xarial.XCad.UI.PropertyPage.Base;
