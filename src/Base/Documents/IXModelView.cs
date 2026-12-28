@@ -16,36 +16,6 @@ using Xarial.XCad.Geometry.Structures;
 namespace Xarial.XCad.Documents
 {
     /// <summary>
-    /// Context to draw the custom graphics
-    /// </summary>
-    public interface IXCustomGraphicsContext : IDisposable, IEnumerable<IXCustomGraphicsRenderer>
-    {
-        /// <summary>
-        /// Registers specific renderer
-        /// </summary>
-        /// <param name="renderer">Renderer</param>
-        void RegisterRenderer(IXCustomGraphicsRenderer renderer);
-
-        /// <summary>
-        /// Unregisters renderer
-        /// </summary>
-        /// <param name="renderer">Renderer</param>
-        void UnregisterRenderer(IXCustomGraphicsRenderer renderer);
-    }
-
-    /// <summary>
-    /// Custom rendered
-    /// </summary>
-    /// <remarks>Use <see cref="IXCustomGraphicsContext.RegisterRenderer(IXCustomGraphicsRenderer)"/> to register render</remarks>
-    public interface IXCustomGraphicsRenderer : IDisposable 
-    {
-        /// <summary>
-        /// Renders the custom graphics
-        /// </summary>
-        void Render();
-    }
-
-    /// <summary>
     /// Represents the model view
     /// </summary>
     public interface IXModelView : IXTransaction
@@ -59,11 +29,6 @@ namespace Xarial.XCad.Documents
         /// Display mode of the view
         /// </summary>
         ViewDisplayMode_e DisplayMode { get; set; }
-
-        /// <summary>
-        /// Provides access to custom graphics of this view
-        /// </summary>
-        IXCustomGraphicsContext CustomGraphicsContext { get; }
 
         /// <summary>
         /// Freezes all view updates

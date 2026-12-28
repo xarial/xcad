@@ -38,6 +38,7 @@ namespace Xarial.XCad.SolidWorks.Documents
         IXModelView3DRepository IXDocument3D.ModelViews => (IXModelView3DRepository)ModelViews;
         public override ISwModelViewsCollection ModelViews => ((ISwDocument3D)this).ModelViews;
         ISwModelViews3DCollection ISwDocument3D.ModelViews => m_ModelViewsLazy.Value;
+        IXDocument3DGraphics IXDocument3D.Graphics => (IXDocument3DGraphics)Graphics;
         TSelObject IXObjectContainer.ConvertObject<TSelObject>(TSelObject obj) => ConvertObjectBoxed(obj) as TSelObject;
 
         internal SwDocument3D(IModelDoc2 model, SwApplication app, IXLogger logger, bool isCreated) : base(model, app, logger, isCreated)
@@ -45,7 +46,6 @@ namespace Xarial.XCad.SolidWorks.Documents
             m_ConfigurationsLazy = new Lazy<ISwConfigurationCollection>(CreateConfigurations);
             m_ModelViewsLazy = new Lazy<ISwModelViews3DCollection>(() => new SwModelViews3DCollection(this, app));
 
-            Graphics = new SwDocumentGraphics(this);
             DisplayState = new SwDisplayState(new SwDocumentLevelDisplayStateDispatch(this), this, app);
         }
 
@@ -55,8 +55,6 @@ namespace Xarial.XCad.SolidWorks.Documents
         public ISwConfigurationCollection Configurations => m_ConfigurationsLazy.Value;
 
         public abstract IXDocumentEvaluation Evaluation { get; }
-
-        public IXDocumentGraphics Graphics { get; }
 
         public System.Drawing.Color? Color
         {
@@ -121,6 +119,8 @@ namespace Xarial.XCad.SolidWorks.Documents
         }
 
         protected abstract SwConfigurationCollection CreateConfigurations();
+
+        protected override SwDocumentGraphics CreateGraphics() => new SwDocument3DGraphics(this);
 
         IXDocument3DSaveOperation IXDocument3D.PreCreateSaveAsOperation(string filePath)
         {

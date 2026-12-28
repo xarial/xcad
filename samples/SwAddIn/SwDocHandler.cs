@@ -20,6 +20,7 @@ using Xarial.XCad.Documents.Attributes;
 using Xarial.XCad.Documents.Enums;
 using Xarial.XCad.Documents.Services;
 using Xarial.XCad.Extensions;
+using Xarial.XCad.Geometry.Structures;
 using Xarial.XCad.SolidWorks.Documents;
 using Xarial.XCad.UI;
 
@@ -56,8 +57,7 @@ namespace SwAddInExample
 
         private IXCustomGraphicsRenderer m_RedRectRenderer;
         private IXCustomGraphicsRenderer m_GreenRectRenderer;
-
-        private IXModelView m_ModelView;
+        private IXCustomGraphicsRenderer m_CanvasRenderer;
 
         public SwDocHandler(IXExtension ext, CustomGraphicsToggle customGraphicsToggle) 
         {
@@ -68,7 +68,7 @@ namespace SwAddInExample
 
         private void OnCustomGraphicsToggleEnabledChanged(bool enabled)
         {
-            if (m_ModelView != null)
+            if (m_Model != null)
             {
                 if (enabled)
                 {
@@ -76,8 +76,20 @@ namespace SwAddInExample
                 }
                 else
                 {
-                    m_ModelView.CustomGraphicsContext.UnregisterRenderer(m_RedRectRenderer);
-                    m_ModelView.CustomGraphicsContext.UnregisterRenderer(m_GreenRectRenderer);
+                    if (m_RedRectRenderer != null)
+                    {
+                        m_Model.Graphics.Custom.UnregisterRenderer(m_RedRectRenderer);
+                    }
+
+                    if (m_GreenRectRenderer != null)
+                    {
+                        m_Model.Graphics.Custom.UnregisterRenderer(m_GreenRectRenderer);
+                    }
+
+                    if (m_CanvasRenderer != null)
+                    {
+                        m_Model.Graphics.Custom.UnregisterRenderer(m_CanvasRenderer);
+                    }
                 }
             }
         }
@@ -93,8 +105,6 @@ namespace SwAddInExample
             m_Model.StorageWriteAvailable += SaveToStorage;
 
             m_FeatMgrTab = m_Ext.CreateFeatureManagerTab<WpfUserControl>(model);
-
-            m_ModelView = model.ModelViews.Active;
 
             if (m_CustomGraphicsToggle.Enabled)
             {
@@ -116,8 +126,11 @@ namespace SwAddInExample
                     new Xarial.XCad.Geometry.Structures.Rect2D(0.25, 0.25, new Xarial.XCad.Geometry.Structures.Point(0.5, 0.5, 0)),
                     System.Drawing.Color.Green);
 
-                m_ModelView.CustomGraphicsContext.RegisterRenderer(m_RedRectRenderer);
-                m_ModelView.CustomGraphicsContext.RegisterRenderer(m_GreenRectRenderer);
+                m_CanvasRenderer = new CanvasPrimitivesRenderer(new Box3D(0, 0, 0, 0.1, 0.1, 0.1));
+
+                m_Model.Graphics.Custom.RegisterRenderer(m_RedRectRenderer);
+                m_Model.Graphics.Custom.RegisterRenderer(m_GreenRectRenderer);
+                m_Model.Graphics.Custom.RegisterRenderer(m_CanvasRenderer);
             }
         }
 

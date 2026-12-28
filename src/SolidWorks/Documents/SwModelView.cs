@@ -14,9 +14,7 @@ using System.Threading;
 using Xarial.XCad.Documents;
 using Xarial.XCad.Documents.Enums;
 using Xarial.XCad.Geometry.Structures;
-using Xarial.XCad.SolidWorks.Services;
 using Xarial.XCad.SolidWorks.Utils;
-using Xarial.XCad.Toolkit;
 
 namespace Xarial.XCad.SolidWorks.Documents
 {
@@ -193,8 +191,6 @@ namespace Xarial.XCad.SolidWorks.Documents
             }
         }
 
-        public IXCustomGraphicsContext CustomGraphicsContext => m_CustomGraphicsContextLazy.Value;
-
         public bool Transparent 
         {
             get 
@@ -218,15 +214,10 @@ namespace Xarial.XCad.SolidWorks.Documents
 
         private bool m_CachedIsTransparent;
 
-        private readonly Lazy<IXCustomGraphicsContext> m_CustomGraphicsContextLazy;
-
         internal SwModelView(IModelView view, SwDocument doc, SwApplication app) : base(view, doc, app)
         {
             View = view;
             m_MathUtils = app.Sw.IGetMathUtility();
-
-            m_CustomGraphicsContextLazy = new Lazy<IXCustomGraphicsContext>(
-                () => app.Services.GetService<ICustomGraphicsContextProvider>().ProvideContext(this));
         }
 
         public IDisposable Freeze(bool freeze) => new ModelViewFreezer(this, freeze);

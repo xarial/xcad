@@ -25,7 +25,7 @@ namespace Xarial.XCad.Documents
         /// <summary>
         /// Access the document's graphics features
         /// </summary>
-        IXDocumentGraphics Graphics { get; }
+        new IXDocument3DGraphics Graphics { get; }
 
         /// <summary>
         /// Returns 3D views collection

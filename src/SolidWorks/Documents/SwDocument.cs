@@ -136,6 +136,7 @@ namespace Xarial.XCad.SolidWorks.Documents
         private DocumentEventDelegate m_DestroyedDel;
         private Action<SwDocument> m_HiddenDel;
         private DocumentCloseDelegate m_ClosingDel;
+        private Action<SwDocument> m_DisposedDel;
 
         public event DocumentEventDelegate Destroyed
         {
@@ -161,6 +162,20 @@ namespace Xarial.XCad.SolidWorks.Documents
             remove
             {
                 m_HiddenDel -= value;
+                DetachDestroyEventsIfNeeded();
+            }
+        }
+
+        internal event Action<SwDocument> Disposed
+        {
+            add
+            {
+                m_DisposedDel += value;
+                AttachDestroyEventsIfNeeded();
+            }
+            remove
+            {
+                m_DisposedDel -= value;
                 DetachDestroyEventsIfNeeded();
             }
         }
@@ -518,6 +533,7 @@ namespace Xarial.XCad.SolidWorks.Documents
         private bool m_IsDisposed;
 
         private readonly Lazy<ISwModelViewsCollection> m_ModelViewsLazy;
+        private readonly Lazy<SwDocumentGraphics> m_GraphicsLazy;
 
         /// <summary>
         /// This is a fallback file path in case the COM pointer to this document is broken (e.g. file is closed or SW is closed)
@@ -543,6 +559,8 @@ namespace Xarial.XCad.SolidWorks.Documents
             m_AnnotationsLazy = new Lazy<SwAnnotationCollection>(CreateAnnotations);
 
             m_ModelViewsLazy = new Lazy<ISwModelViewsCollection>(() => new SwModelViewsCollection(this, app));
+
+            m_GraphicsLazy = new Lazy<SwDocumentGraphics>(CreateGraphics);
 
             Units = new SwUnits(this);
 
@@ -813,6 +831,8 @@ namespace Xarial.XCad.SolidWorks.Documents
         public virtual IXDocumentOptions Options { get; }
 
         public virtual ISwModelViewsCollection ModelViews => m_ModelViewsLazy.Value;
+
+        public IXDocumentGraphics Graphics => m_GraphicsLazy.Value;
 
         public IXAnnotationRepository Annotations => m_AnnotationsLazy.Value;
 
@@ -1085,6 +1105,8 @@ namespace Xarial.XCad.SolidWorks.Documents
         protected abstract void GetInitialSheetOrConfiguration(out SwSheet sheet, out SwConfiguration conf);
         protected abstract void SetInitialSheetOrConfiguration(SwSheet sheet, SwConfiguration conf, IModelDoc2 model);
 
+        protected virtual SwDocumentGraphics CreateGraphics() => new SwDocumentGraphics(this);
+
         //NOTE: closing of document might note necessarily unload if from memory (if this document is used in active assembly or drawing)
         //do not dispose or set m_IsClosed flag in this function
         public void Close()
@@ -1105,6 +1127,8 @@ namespace Xarial.XCad.SolidWorks.Documents
                 }
 
                 Dispose(true);
+
+                m_DisposedDel?.Invoke(this);
             }
         }
 
@@ -1167,7 +1191,7 @@ namespace Xarial.XCad.SolidWorks.Documents
 
         private void AttachDestroyEventsIfNeeded()
         {
-            if (!m_AreDestroyEventsAttached && (m_DestroyedDel != null || m_HiddenDel != null || m_ClosingDel != null))
+            if (!m_AreDestroyEventsAttached && (m_DestroyedDel != null || m_HiddenDel != null || m_ClosingDel != null || m_DisposedDel != null))
             {
                 switch (Model)
                 {
@@ -1190,7 +1214,7 @@ namespace Xarial.XCad.SolidWorks.Documents
 
         private void DetachDestroyEventsIfNeeded()
         {
-            if (m_AreDestroyEventsAttached && (m_DestroyedDel == null && m_HiddenDel == null && m_ClosingDel == null))
+            if (m_AreDestroyEventsAttached && (m_DestroyedDel == null && m_HiddenDel == null && m_ClosingDel == null && m_DisposedDel == null))
             {
                 switch (Model)
                 {
@@ -1539,7 +1563,7 @@ namespace Xarial.XCad.SolidWorks.Documents
 
         public IXConfigurationRepository Configurations => throw new NotImplementedException();
         public IXDocumentEvaluation Evaluation => throw new NotImplementedException();
-        public IXDocumentGraphics Graphics => throw new NotImplementedException();
+        IXDocument3DGraphics IXDocument3D.Graphics => throw new NotImplementedException();
         public Color? Color { get => throw new NotImplementedException(); set => throw new NotImplementedException(); }
         public IXDisplayState DisplayState => throw new NotImplementedException();
         ISwConfigurationCollection ISwDocument3D.Configurations => throw new NotImplementedException();

@@ -70,6 +70,8 @@ namespace Samples.Common
 
         public IXModelViewRepository ModelViews => throw new NotSupportedException();
 
+        public IXDocumentGraphics Graphics => throw new NotSupportedException();
+
         public IXAnnotationRepository Annotations => throw new NotSupportedException();
 
         public IXFeatureRepository Features => throw new NotSupportedException();

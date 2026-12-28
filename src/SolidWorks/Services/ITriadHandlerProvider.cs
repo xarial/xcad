@@ -14,7 +14,7 @@ using Xarial.XCad.SolidWorks.Graphics;
 namespace Xarial.XCad.SolidWorks.Services
 {
     /// <summary>
-    /// Handler for the callout when used with <see cref="XCad.Documents.IXDocumentGraphics.PreCreateTriad"/>
+    /// Handler for the callout when used with <see cref="XCad.Documents.IXDocument3DGraphics.PreCreateTriad"/>
     /// </summary>
     public interface ITriadHandlerProvider
     {

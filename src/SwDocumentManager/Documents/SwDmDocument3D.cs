@@ -33,7 +33,7 @@ namespace Xarial.XCad.SwDocumentManager.Documents
         TSelObject IXObjectContainer.ConvertObject<TSelObject>(TSelObject obj) => throw new NotSupportedException();
         IXDocument3DSaveOperation IXDocument3D.PreCreateSaveAsOperation(string filePath) => throw new NotSupportedException();
         public IXDocumentEvaluation Evaluation => throw new NotSupportedException();
-        public IXDocumentGraphics Graphics => throw new NotSupportedException();
+        IXDocument3DGraphics IXDocument3D.Graphics => throw new NotSupportedException();
         public Color? Color { get => throw new NotSupportedException(); set => throw new NotSupportedException(); }
         public IXDisplayState DisplayState => throw new NotImplementedException();
         #endregion

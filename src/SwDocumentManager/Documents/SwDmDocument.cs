@@ -137,6 +137,7 @@ namespace Xarial.XCad.SwDocumentManager.Documents
         public IOperationGroup PreCreateOperationGroup() => throw new NotSupportedException();
         public IXUnits Units => throw new NotSupportedException();
         public IXModelViewRepository ModelViews => throw new NotSupportedException();
+        public IXDocumentGraphics Graphics => throw new NotSupportedException();
         #endregion
 
         IXVersion IXDocument.Version => Version;
@@ -638,7 +639,7 @@ namespace Xarial.XCad.SwDocumentManager.Documents
         IXModelView3DRepository IXDocument3D.ModelViews => throw new NotSupportedException();
         public ISwDmConfigurationCollection Configurations => throw new NotSupportedException();
         public IXDocumentEvaluation Evaluation => throw new NotSupportedException();
-        public IXDocumentGraphics Graphics => throw new NotSupportedException();
+        IXDocument3DGraphics IXDocument3D.Graphics => throw new NotSupportedException();
         IXConfigurationRepository IXDocument3D.Configurations => throw new NotSupportedException();
         public Color? Color { get => throw new NotImplementedException(); set => throw new NotImplementedException(); }
 

@@ -15,7 +15,7 @@ using Xarial.XCad.SolidWorks.UI;
 namespace Xarial.XCad.SolidWorks.Services
 {
     /// <summary>
-    /// Handler for the callout when used with <see cref="XCad.Documents.IXDocumentGraphics.PreCreateCallout"/>
+    /// Handler for the callout when used with <see cref="XCad.Documents.IXDocument3DGraphics.PreCreateCallout"/>
     /// </summary>
     public interface ICalloutHandlerProvider
     {

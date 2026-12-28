@@ -32,7 +32,7 @@ namespace Xarial.XCad.Inventor.Documents
 
         public IXDocumentEvaluation Evaluation => throw new NotImplementedException();
 
-        public IXDocumentGraphics Graphics => throw new NotImplementedException();
+        IXDocument3DGraphics IXDocument3D.Graphics => throw new NotImplementedException();
 
         public abstract IXConfigurationRepository Configurations { get; }
 

@@ -115,6 +115,11 @@ namespace Xarial.XCad.Documents
         IXModelViewRepository ModelViews { get; }
 
         /// <summary>
+        /// Access the document's graphics features
+        /// </summary>
+        IXDocumentGraphics Graphics { get; }
+
+        /// <summary>
         /// Closes this document
         /// </summary>
         void Close();

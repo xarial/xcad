@@ -9,6 +9,7 @@ using System.Linq;
 using System.Runtime.InteropServices;
 using Xarial.XCad.Documents;
 using Xarial.XCad.Geometry.Structures;
+using Xarial.XCad.Graphics;
 
 namespace SwAddInExample
 {
@@ -52,7 +53,7 @@ namespace SwAddInExample
             };
         }
 
-        public void Render()
+        public void Render(IXGraphicsCanvas canvas)
         {
             glDisable(GL_LIGHTING);
             glEnable(GL_BLEND);

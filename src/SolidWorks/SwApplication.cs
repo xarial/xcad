@@ -16,6 +16,7 @@ using Xarial.XCad.Base.Enums;
 using Xarial.XCad.Documents;
 using Xarial.XCad.Geometry;
 using Xarial.XCad.SolidWorks.Documents;
+using Xarial.XCad.SolidWorks.Documents.Graphics;
 using Xarial.XCad.SolidWorks.Enums;
 using Xarial.XCad.SolidWorks.Geometry;
 using Xarial.XCad.SolidWorks.Utils;
@@ -360,6 +361,8 @@ namespace Xarial.XCad.SolidWorks
 
         internal GlobalTagsRegistry TagsRegistry { get; }
 
+        internal CustomGraphicsRegistry CustomGraphicsRegistry { get; }
+
         public SwMaterialsDatabaseRepository MaterialDatabases { get; private set; }
 
         internal ISwVersionMapper VersionMapper { get; private set; }
@@ -420,6 +423,8 @@ namespace Xarial.XCad.SolidWorks
 
             TagsRegistry = new GlobalTagsRegistry();
 
+            CustomGraphicsRegistry = new CustomGraphicsRegistry(this);
+
             Options = new SwApplicationOptions(this);
         }
 
@@ -437,7 +442,7 @@ namespace Xarial.XCad.SolidWorks
                 customServices.Add<ISwVersionMapper, SwVersionMapper>(ServiceLifetimeScope_e.Singleton, false);
                 customServices.Add<IMacroFeatureTypeProvider, ComMacroFeatureTypeProvider>(ServiceLifetimeScope_e.Singleton, false);
                 customServices.Add<IInterferencesProvider, InterferencesProvider>(ServiceLifetimeScope_e.Singleton, false);
-                customServices.Add<ICustomGraphicsContextProvider, OglCustomGraphicsContextProvider>(ServiceLifetimeScope_e.Singleton, false);
+                customServices.Add<ICustomGraphicsContextProvider>(() => new OglCustomGraphicsContextProvider(Logger), ServiceLifetimeScope_e.Singleton, false);
                 customServices.Add<IProgressUserCancellationHandler>(() => new DefaultProgressUserCancellationHandler(Logger), ServiceLifetimeScope_e.Singleton, false);
 
                 ConfigureServices?.Invoke(this, customServices);
@@ -738,6 +743,15 @@ namespace Xarial.XCad.SolidWorks
                 try
                 {
                     m_Documents.Dispose();
+                }
+                catch (Exception ex)
+                {
+                    Logger.Log(ex);
+                }
+
+                try
+                {
+                    CustomGraphicsRegistry.Dispose();
                 }
                 catch (Exception ex)
                 {

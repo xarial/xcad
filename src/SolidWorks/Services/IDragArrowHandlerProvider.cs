@@ -14,7 +14,7 @@ using Xarial.XCad.SolidWorks.Graphics;
 namespace Xarial.XCad.SolidWorks.Services
 {
     /// <summary>
-    /// Handler for the drag arrow when used with <see cref="XCad.Documents.IXDocumentGraphics.PreCreateDragArrow"/>
+    /// Handler for the drag arrow when used with <see cref="XCad.Documents.IXDocument3DGraphics.PreCreateDragArrow"/>
     /// </summary>
     public interface IDragArrowHandlerProvider
     {

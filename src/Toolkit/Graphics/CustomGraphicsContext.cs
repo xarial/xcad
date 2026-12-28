@@ -8,9 +8,8 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
-using System.IO;
-using System.Text;
 using Xarial.XCad.Documents;
+using Xarial.XCad.Documents.Exceptions;
 
 namespace Xarial.XCad.Toolkit.Graphics
 {
@@ -29,14 +28,11 @@ namespace Xarial.XCad.Toolkit.Graphics
         /// </summary>
         protected bool IsEmpty => m_Renderers.Count == 0;
 
-        private readonly IXModelView m_View;
-
         /// <summary>
         /// Default constructor
         /// </summary>
-        public CustomGraphicsContext(IXModelView view) 
+        public CustomGraphicsContext() 
         {
-            m_View = view;
             m_Renderers = new List<IXCustomGraphicsRenderer>();
         }
 
@@ -46,41 +42,81 @@ namespace Xarial.XCad.Toolkit.Graphics
         /// <inheritdoc/>
         public virtual void RegisterRenderer(IXCustomGraphicsRenderer renderer)
         {
+            if (renderer == null)
+            {
+                throw new ArgumentNullException(nameof(renderer));
+            }
+
             if (!m_Renderers.Contains(renderer))
             {
                 m_Renderers.Add(renderer);
-                m_View.Update();
+
+                if (m_Renderers.Count == 1)
+                {
+                    Activate();
+                }
+
+                Update();
             }
-            else 
+            else
             {
-                throw new Exception("Renderer already registered");
+                throw new GraphicsRendererAlreadyRegisteredException();
             }
         }
 
         /// <inheritdoc/>
         public virtual void UnregisterRenderer(IXCustomGraphicsRenderer renderer)
         {
-            if (m_Renderers.Contains(renderer))
+            if (m_Renderers.Remove(renderer))
             {
                 renderer.Dispose();
 
-                m_Renderers.Remove(renderer);
+                if (IsEmpty)
+                {
+                    Deactivate();
+                }
 
-                m_View.Update();
+                Update();
             }
             else
             {
-                throw new Exception("Renderer is not registered");
+                throw new GraphicsRendererNotRegisteredException();
             }
+        }
+
+        /// <inheritdoc/>
+        public abstract void Update();
+
+        /// <summary>
+        /// Called when the first renderer is registered
+        /// </summary>
+        /// <remarks>Subscribe to the drawing events of the application in this method</remarks>
+        protected virtual void Activate()
+        {
+        }
+
+        /// <summary>
+        /// Called when the last renderer is unregistered
+        /// </summary>
+        /// <remarks>Unsubscribe from the drawing events of the application in this method</remarks>
+        protected virtual void Deactivate()
+        {
         }
 
         /// <inheritdoc/>
         public virtual void Dispose()
         {
-            foreach (var renderer in m_Renderers)
+            if (!IsEmpty)
             {
-                renderer.Dispose();
-            } 
+                foreach (var renderer in m_Renderers)
+                {
+                    renderer.Dispose();
+                }
+
+                m_Renderers.Clear();
+
+                Deactivate();
+            }
         }
     }
 }

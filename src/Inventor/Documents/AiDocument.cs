@@ -172,6 +172,8 @@ namespace Xarial.XCad.Inventor.Documents
 
         public IXModelViewRepository ModelViews => throw new NotImplementedException();
 
+        public IXDocumentGraphics Graphics => throw new NotImplementedException();
+
         public IXAnnotationRepository Annotations => throw new NotImplementedException();
 
         public virtual IXFeatureRepository Features { get; }
