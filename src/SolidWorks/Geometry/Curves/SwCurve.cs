@@ -15,6 +15,7 @@ using System.Text;
 using System.Threading;
 using Xarial.XCad.Geometry;
 using Xarial.XCad.Geometry.Curves;
+using Xarial.XCad.Geometry.Exceptions;
 using Xarial.XCad.Geometry.Structures;
 using Xarial.XCad.Geometry.Wires;
 using Xarial.XCad.Services;
@@ -30,6 +31,27 @@ namespace Xarial.XCad.SolidWorks.Geometry.Curves
 
     internal class SwCurve : SwObject, ISwCurve
     {
+        internal static ISwCurve FromCurves(ICurve[] curves, SwDocument doc, SwApplication app)
+        {
+            ICurve curve;
+
+            if (curves.Length == 1)
+            {
+                curve = curves.First();
+            }
+            else
+            {
+                curve = ((SwMemoryGeometryBuilder)app.MemoryGeometryBuilder).Modeler.MergeCurves(curves);
+
+                if (curve == null) 
+                {
+                    throw new NullReferenceException("Failed to merge curves");
+                }
+            }
+
+            return app.CreateObjectFromDispatch<ISwCurve>(curve, doc);
+        }
+
         public ICurve[] Curves => m_Creator.Element;
 
         public IXPoint StartPoint => GetPoint(true);
@@ -289,6 +311,28 @@ namespace Xarial.XCad.SolidWorks.Geometry.Curves
             else 
             {
                 throw new NotSupportedException("Only single element curve groups are supported");
+            }
+        }
+
+        public IXCurve Offset(double distance, Vector normal)
+        {
+            var normalVec = (MathVector)m_MathUtils.CreateVector((distance < 0 ? normal * -1 : normal).ToArray());
+
+            using (var wireBody = this.CreateBody())
+            {
+                var offsetBody = ((ISwBody)wireBody).Body.OffsetPlanarWireBody(Math.Abs(distance), normalVec,
+                    (int)swOffsetPlanarWireBodyOptions_e.swOffsetPlanarWireBodyOptions_GapFillExtend);
+
+                if (offsetBody != null)
+                {
+                    var curves = ((object[])offsetBody.GetEdges()).Cast<IEdge>().Select(e => (ICurve)e.IGetCurve()).ToArray();
+
+                    return FromCurves(curves, OwnerDocument, OwnerApplication);
+                }
+                else
+                {
+                    throw new CurveOffsetException();
+                }
             }
         }
 

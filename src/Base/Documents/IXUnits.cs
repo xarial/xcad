@@ -344,8 +344,8 @@ namespace Xarial.XCad.Documents
             { Time_e.Milliseconds, 1000 },
             { Time_e.Microseconds, 1000000 },
             { Time_e.Nanoseconds, 1e+9 },
-            { Time_e.Minutes, 1 / 60 },
-            { Time_e.Hours, 1 / 3600 }
+            { Time_e.Minutes, 1d / 60 },
+            { Time_e.Hours, 1d / 3600 }
         };
 
         /// <summary>

@@ -8,6 +8,7 @@
 using SolidWorks.Interop.sldworks;
 using SolidWorks.Interop.swconst;
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Drawing;
@@ -15,6 +16,7 @@ using System.Linq;
 using System.Windows.Media.Media3D;
 using Xarial.XCad.Documents;
 using Xarial.XCad.Geometry;
+using Xarial.XCad.Geometry.Curves;
 using Xarial.XCad.Geometry.Exceptions;
 using Xarial.XCad.Geometry.Structures;
 using Xarial.XCad.Geometry.Wires;
@@ -22,6 +24,7 @@ using Xarial.XCad.SolidWorks.Documents;
 using Xarial.XCad.SolidWorks.Geometry.Curves;
 using Xarial.XCad.SolidWorks.Geometry.Primitives;
 using Xarial.XCad.SolidWorks.Utils;
+using Xarial.XCad.Utils.Reflection;
 
 namespace Xarial.XCad.SolidWorks.Geometry
 {
@@ -310,6 +313,36 @@ namespace Xarial.XCad.SolidWorks.Geometry
             var copy = Body.CreateCopy(OwnerApplication);
 
             return OwnerApplication.CreateObjectFromDispatch<SwTempBody>(copy, OwnerDocument);
+        }
+
+        public IXCurve[] GetOutline(Vector direction, bool project)
+        {
+            var memGeomBuilder = (SwMemoryGeometryBuilder)OwnerApplication.MemoryGeometryBuilder;
+
+            var dirVec = (MathVector)OwnerApplication.Sw.IGetMathUtility().CreateVector(direction.ToArray());
+            var tol = memGeomBuilder.TolProvider.Outline;
+
+            var count = memGeomBuilder.Modeler.GetBodyOutline2(new IBody2[] { Body }, dirVec, tol, project,
+                out var curves, out _, out var outlines);
+
+            if (count > 0)
+            {
+                var outlineCurves = (object[])curves;
+
+                //NOTE: outlines is an array of double (not int as API help declares)
+
+                var outlineIds = ((IEnumerable)outlines)
+                    .ConvertElements(Convert.ToInt32).ToArray();
+
+                return Enumerable.Range(0, count)
+                    .GroupBy(i => outlineIds[i], i => (ICurve)outlineCurves[i])
+                    .Select(g => SwCurve.FromCurves(g.ToArray(), OwnerDocument, OwnerApplication))
+                    .ToArray();
+            }
+            else
+            {
+                throw new BodyOutlineException();
+            }
         }
 
         public virtual ISwBody CreateResilient()

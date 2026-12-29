@@ -14,6 +14,7 @@ using System.Threading;
 using Xarial.XCad.Base.Enums;
 using Xarial.XCad.Documents;
 using Xarial.XCad.Geometry;
+using Xarial.XCad.Geometry.Curves;
 using Xarial.XCad.Geometry.Structures;
 using Xarial.XCad.SwDocumentManager.Documents;
 
@@ -33,6 +34,7 @@ namespace Xarial.XCad.SwDocumentManager.Geometry
         public IEnumerable<IXEdge> Edges => throw new NotSupportedException();
         public IXComponent Component => throw new NotSupportedException();
         public IXMemoryBody Copy() => throw new NotSupportedException();
+        public IXCurve[] GetOutline(Vector direction, bool project) => throw new NotSupportedException();
         public void Transform(TransformMatrix transform) => throw new NotSupportedException();
         public IXMaterial Material { get => throw new NotSupportedException(); set => throw new NotSupportedException(); }
         #endregion

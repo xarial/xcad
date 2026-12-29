@@ -14,6 +14,7 @@ using System.Text;
 using System.Threading.Tasks;
 using Xarial.XCad.Documents;
 using Xarial.XCad.Geometry;
+using Xarial.XCad.Geometry.Curves;
 using Xarial.XCad.Inventor.Documents;
 
 namespace Xarial.XCad.Inventor.Geometry
@@ -65,6 +66,8 @@ namespace Xarial.XCad.Inventor.Geometry
         {
             throw new NotImplementedException();
         }
+
+        public IXCurve[] GetOutline(XCad.Geometry.Structures.Vector direction, bool project) => throw new NotImplementedException();
     }
 
     internal class AiSolidBody : AiBody, IXSolidBody

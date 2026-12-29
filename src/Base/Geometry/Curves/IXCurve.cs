@@ -87,6 +87,15 @@ namespace Xarial.XCad.Geometry.Curves
         /// </summary>
         /// <param name="transform">Transform to apply</param>
         void Transform(TransformMatrix transform);
+
+        /// <summary>
+        /// Offsets this planar curve in its plane
+        /// </summary>
+        /// <param name="distance">Distance of the offset, positive value is to the right of the curve when looking along it with the normal pointing up, negative value is to the left</param>
+        /// <param name="normal">Normal of the plane of the curve</param>
+        /// <returns>Offset curve</returns>
+        /// <exception cref="Exceptions.CurveOffsetException"/>
+        IXCurve Offset(double distance, Vector normal);
     }
 
     /// <summary>

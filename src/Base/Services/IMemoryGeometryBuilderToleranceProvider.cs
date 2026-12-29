@@ -53,6 +53,12 @@ namespace Xarial.XCad.Services
         double Intersection { get; }
 
         /// <summary>
+        /// Tolerance for finding the outline of the body
+        /// </summary>
+        /// <remarks>Used in <see cref="IXBody.GetOutline(Geometry.Structures.Vector, bool)"/></remarks>
+        double Outline { get; }
+
+        /// <summary>
         /// Maximum length of the edges of the triangles when the curved geometry is approximated by the mesh
         /// </summary>
         /// <remarks>Value is approximate. Used in <see cref="IXMemoryMeshGeometryBuilder"/></remarks>

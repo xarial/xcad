@@ -9,6 +9,7 @@ using System;
 using System.Collections.Generic;
 using Xarial.XCad.Base;
 using Xarial.XCad.Documents;
+using Xarial.XCad.Geometry.Curves;
 using Xarial.XCad.Geometry.Primitives;
 using Xarial.XCad.Geometry.Structures;
 using Xarial.XCad.Geometry.Wires;
@@ -51,6 +52,16 @@ namespace Xarial.XCad.Geometry
         /// </summary>
         /// <returns>Copied body</returns>
         IXMemoryBody Copy();
+
+        /// <summary>
+        /// Finds the outlines of this body which are visible in the specified direction
+        /// </summary>
+        /// <param name="direction">Direction of the view</param>
+        /// <param name="project">True to project the outlines onto the plane perpendicular to the direction, False to keep the outlines on the body</param>
+        /// <returns>Closed outlines, one curve for each outer boundary and each hole</returns>
+        /// <remarks>Outline which is not projected can have gaps along the direction where one part of the body hides another</remarks>
+        /// <exception cref="Exceptions.BodyOutlineException"/>
+        IXCurve[] GetOutline(Vector direction, bool project);
     }
 
     /// <summary>

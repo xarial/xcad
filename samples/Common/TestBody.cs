@@ -5,6 +5,8 @@ using System.Linq;
 using Xarial.XCad;
 using Xarial.XCad.Documents;
 using Xarial.XCad.Geometry;
+using Xarial.XCad.Geometry.Curves;
+using Xarial.XCad.Geometry.Structures;
 
 namespace Samples.Common
 {
@@ -29,5 +31,7 @@ namespace Samples.Common
         }
 
         public IXMemoryBody Copy() => throw new NotSupportedException();
+
+        public IXCurve[] GetOutline(Vector direction, bool project) => throw new NotSupportedException();
     }
 }

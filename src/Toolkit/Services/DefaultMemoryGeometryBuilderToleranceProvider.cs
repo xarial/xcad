@@ -36,6 +36,9 @@ namespace Xarial.XCad.Toolkit.Services
         public virtual double Intersection => 2E-5;
 
         /// <inheritdoc/>
+        public virtual double Outline => 1E-05;
+
+        /// <inheritdoc/>
         public virtual double MaxEdgeLength => 1.5E-3;
     }
 }
