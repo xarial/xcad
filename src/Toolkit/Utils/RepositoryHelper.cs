@@ -7,6 +7,7 @@
 
 using System;
 using System.Collections;
+using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
@@ -82,7 +83,7 @@ namespace Xarial.XCad.Toolkit.Utils
         private readonly IXRepository<TEnt> m_Repo;
         private readonly TransactionFactory<TEnt>[] m_Factories;
 
-        private readonly Dictionary<Type, TransactionFactory<TEnt>> m_Cache;
+        private readonly ConcurrentDictionary<Type, TransactionFactory<TEnt>> m_Cache;
 
         private readonly Type[] m_SupportedFactoryTypes;
 
@@ -99,7 +100,7 @@ namespace Xarial.XCad.Toolkit.Utils
 
             m_SupportedFactoryTypes = m_Factories.Select(f => f.SpecificType).ToArray();
 
-            m_Cache = new Dictionary<Type, TransactionFactory<TEnt>>();
+            m_Cache = new ConcurrentDictionary<Type, TransactionFactory<TEnt>>();
         }
 
         /// <summary>
@@ -117,7 +118,7 @@ namespace Xarial.XCad.Toolkit.Utils
 
                 if (fact != null) 
                 {
-                    m_Cache.Add(typeof(TSpecEnt), fact);
+                    m_Cache.TryAdd(typeof(TSpecEnt), fact);
                 }
             }
 
