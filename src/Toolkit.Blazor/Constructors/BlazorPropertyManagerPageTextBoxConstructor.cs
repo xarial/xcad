@@ -21,6 +21,6 @@ namespace Xarial.XCad.Toolkit.Blazor.Constructors
         }
 
         protected override BlazorPropertyManagerPageTextBox Create(IGroup parentGroup, IAttributeSet atts, IMetadata[] metadata, ref int numberOfUsedIds)
-            => new BlazorPropertyManagerPageTextBox(parentGroup, atts, metadata);
+            => new BlazorPropertyManagerPageTextBox(m_App, parentGroup, atts, metadata);
     }
 }

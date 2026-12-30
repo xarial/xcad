@@ -42,6 +42,7 @@ namespace Xarial.XCad.SwDocumentManager.Features
         public Color? Color { get => throw new NotSupportedException(); set => throw new NotSupportedException(); }
         public IEnumerable<IXFace> Faces => throw new NotSupportedException();
         FeatureState_e IXFeature.State { get => throw new NotSupportedException(); set => throw new NotSupportedException(); }
+        string IXFeature.Description { get => throw new NotSupportedException(); set => throw new NotSupportedException(); }
         public IXComponent Component => throw new NotSupportedException();
         public IEditor<IXFeature> Edit() => throw new NotSupportedException();
         public void Update() => throw new NotSupportedException();

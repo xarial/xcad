@@ -19,8 +19,8 @@ namespace Xarial.XCad.Toolkit.Blazor.Controls
 
         private string m_Text;
 
-        public BlazorPropertyManagerPageTextBox(IGroup parentGroup, IAttributeSet atts, IMetadata[] metadata)
-            : base(parentGroup, atts, metadata)
+        public BlazorPropertyManagerPageTextBox(IXApplication app, IGroup parentGroup, IAttributeSet atts, IMetadata[] metadata)
+            : base(app, parentGroup, atts, metadata)
         {
         }
 

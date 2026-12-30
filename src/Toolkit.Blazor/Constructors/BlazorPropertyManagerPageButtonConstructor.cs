@@ -22,6 +22,6 @@ namespace Xarial.XCad.Toolkit.Blazor.Constructors
         }
 
         protected override BlazorPropertyManagerPageButton Create(IGroup parentGroup, IAttributeSet atts, IMetadata[] metadata, ref int numberOfUsedIds)
-            => new BlazorPropertyManagerPageButton(parentGroup, atts, metadata);
+            => new BlazorPropertyManagerPageButton(m_App, parentGroup, atts, metadata);
     }
 }

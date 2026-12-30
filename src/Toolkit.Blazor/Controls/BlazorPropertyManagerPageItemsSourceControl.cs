@@ -30,7 +30,7 @@ namespace Xarial.XCad.Toolkit.Blazor.Controls
         protected ItemsControlManager<TVal> ItemsControlManager { get; }
 
         protected BlazorPropertyManagerPageItemsSourceControl(IXApplication app, IGroup parentGroup, IAttributeSet atts, IMetadata[] metadata)
-            : base(parentGroup, atts, metadata)
+            : base(app, parentGroup, atts, metadata)
         {
             ItemsControlManager = CreateItemsControlManager(app, atts, metadata);
             ItemsControlManager.Init();

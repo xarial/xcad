@@ -5,10 +5,21 @@
 @if (Page != null && Page.IsOpen)
 {
     <div class="xcad-page">
-        @if (!string.IsNullOrEmpty(Page.Title))
-        {
-            <div class="xcad-page-title">@Page.Title</div>
-        }
+        <div class="xcad-page-header">
+            <div class="xcad-page-title" title="@Page.Title">@Page.Title</div>
+            @if (Page.Buttons.HasFlag(PageButtons_e.Okay))
+            {
+                <button type="button" class="xcad-button xcad-page-button xcad-page-ok" title="OK" aria-label="OK" @onclick="() => CloseAsync(false)">
+                    <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 8.5l3.7 3.7 7.3-8.4" /></svg>
+                </button>
+            }
+            @if (Page.Buttons.HasFlag(PageButtons_e.Cancel))
+            {
+                <button type="button" class="xcad-button xcad-page-button xcad-page-cancel" title="Cancel" aria-label="Cancel" @onclick="() => CloseAsync(true)">
+                    <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9" /></svg>
+                </button>
+            }
+        </div>
         @if (!string.IsNullOrEmpty(Page.Message))
         {
             <div class="xcad-page-message">@Page.Message</div>
@@ -16,15 +27,25 @@
         <div class="xcad-page-body">
             <ControlHostRenderer Controls="Page.RootControls" />
         </div>
-        <div class="xcad-page-footer">
-            @if (Page.Buttons.HasFlag(PageButtons_e.Okay))
-            {
-                <button type="button" class="xcad-button xcad-button-primary" @onclick="() => Page.Close(false)">OK</button>
-            }
-            @if (Page.Buttons.HasFlag(PageButtons_e.Cancel))
-            {
-                <button type="button" class="xcad-button" @onclick="() => Page.Close(true)">Cancel</button>
-            }
-        </div>
     </div>
+}
+
+@code {
+    /// <summary>
+    /// Called with true to cancel or false to accept the changes when the user closes the page. If not specified, the page is closed directly
+    /// </summary>
+    [Parameter]
+    public EventCallback<bool> OnClose { get; set; }
+
+    private async Task CloseAsync(bool cancel)
+    {
+        if (OnClose.HasDelegate)
+        {
+            await OnClose.InvokeAsync(cancel);
+        }
+        else
+        {
+            Page.Close(cancel);
+        }
+    }
 }

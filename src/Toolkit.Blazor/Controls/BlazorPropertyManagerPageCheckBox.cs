@@ -19,8 +19,8 @@ namespace Xarial.XCad.Toolkit.Blazor.Controls
 
         private bool m_Checked;
 
-        public BlazorPropertyManagerPageCheckBox(IGroup parentGroup, IAttributeSet atts, IMetadata[] metadata)
-            : base(parentGroup, atts, metadata)
+        public BlazorPropertyManagerPageCheckBox(IXApplication app, IGroup parentGroup, IAttributeSet atts, IMetadata[] metadata)
+            : base(app, parentGroup, atts, metadata)
         {
         }
 

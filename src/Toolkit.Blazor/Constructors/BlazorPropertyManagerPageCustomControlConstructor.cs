@@ -23,6 +23,6 @@ namespace Xarial.XCad.Toolkit.Blazor.Constructors
         }
 
         protected override BlazorPropertyManagerPageCustomControl Create(IGroup parentGroup, IAttributeSet atts, IMetadata[] metadata, ref int numberOfUsedIds)
-            => new BlazorPropertyManagerPageCustomControl(parentGroup, atts, metadata);
+            => new BlazorPropertyManagerPageCustomControl(m_App, parentGroup, atts, metadata);
     }
 }

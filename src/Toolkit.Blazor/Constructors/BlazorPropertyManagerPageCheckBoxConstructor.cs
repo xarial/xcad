@@ -21,6 +21,6 @@ namespace Xarial.XCad.Toolkit.Blazor.Constructors
         }
 
         protected override BlazorPropertyManagerPageCheckBox Create(IGroup parentGroup, IAttributeSet atts, IMetadata[] metadata, ref int numberOfUsedIds)
-            => new BlazorPropertyManagerPageCheckBox(parentGroup, atts, metadata);
+            => new BlazorPropertyManagerPageCheckBox(m_App, parentGroup, atts, metadata);
     }
 }

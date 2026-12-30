@@ -59,6 +59,8 @@ namespace Xarial.XCad.Inventor.Features
 
         public FeatureState_e State { get => throw new NotImplementedException(); set => throw new NotImplementedException(); }
 
+        public string Description { get => throw new NotImplementedException(); set => throw new NotImplementedException(); }
+
         public IXComponent Component => throw new NotImplementedException();
 
         public IXBody Body => throw new NotImplementedException();

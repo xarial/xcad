@@ -34,8 +34,8 @@ namespace Xarial.XCad.Toolkit.Blazor.Controls
         private object m_PendingValue;
         private bool m_HasPendingValue;
 
-        public BlazorPropertyManagerPageCustomControl(IGroup parentGroup, IAttributeSet atts, IMetadata[] metadata)
-            : base(parentGroup, atts, metadata)
+        public BlazorPropertyManagerPageCustomControl(IXApplication app, IGroup parentGroup, IAttributeSet atts, IMetadata[] metadata)
+            : base(app, parentGroup, atts, metadata)
         {
             ComponentType = atts.Get<CustomControlAttribute>().ControlType;
 

@@ -53,6 +53,11 @@ namespace Xarial.XCad.Features
         FeatureState_e State { get; set; }
 
         /// <summary>
+        /// Description of this feature
+        /// </summary>
+        string Description { get; set; }
+
+        /// <summary>
         /// Enables feature editing mode
         /// </summary>
         /// <returns>Feature edtior</returns>

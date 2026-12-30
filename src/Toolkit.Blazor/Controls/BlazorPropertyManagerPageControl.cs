@@ -6,6 +6,9 @@
 //*********************************************************************
 
 using System;
+using System.Drawing;
+using Xarial.XCad.Enums;
+using Xarial.XCad.Extensions;
 using Xarial.XCad.UI.PropertyPage.Attributes;
 using Xarial.XCad.UI.PropertyPage.Base;
 using Xarial.XCad.UI.PropertyPage.Enums;
@@ -14,7 +17,7 @@ using Xarial.XCad.Utils.PageBuilder.PageElements;
 
 namespace Xarial.XCad.Toolkit.Blazor.Controls
 {
-    internal abstract class BlazorPropertyManagerPageControl<TVal> : Control<TVal>, IBlazorPropertyManagerPageControl, IBlazorPropertyManagerPageBubbleHost
+    internal abstract class BlazorPropertyManagerPageControl<TVal> : Control<TVal>, IBlazorPropertyManagerPageControl
     {
         /// <inheritdoc/>
         public event Action Invalidated;
@@ -28,17 +31,15 @@ namespace Xarial.XCad.Toolkit.Blazor.Controls
         /// <inheritdoc/>
         public string Label { get; }
 
-        /// <summary>
-        /// Message displayed with <see cref="ShowTooltip"/> or null
-        /// </summary>
-        public BlazorPropertyManagerPageBubble Bubble { get; private set; }
+        private readonly IXApplication m_App;
 
         private bool m_Enabled;
         private bool m_Visible;
 
-        protected BlazorPropertyManagerPageControl(IGroup parentGroup, IAttributeSet atts, IMetadata[] metadata)
+        protected BlazorPropertyManagerPageControl(IXApplication app, IGroup parentGroup, IAttributeSet atts, IMetadata[] metadata)
             : base(atts.Id, atts.Tag, metadata)
         {
+            m_App = app;
             Name = atts.Name;
             Tooltip = atts.Description;
 
@@ -91,22 +92,7 @@ namespace Xarial.XCad.Toolkit.Blazor.Controls
 
         /// <inheritdoc/>
         public override void ShowTooltip(string title, string msg)
-        {
-            Bubble = new BlazorPropertyManagerPageBubble(title, msg);
-            NotifyInvalidated();
-        }
-
-        /// <summary>
-        /// Hides the message displayed with <see cref="ShowTooltip"/>
-        /// </summary>
-        public void HideBubble()
-        {
-            if (Bubble != null)
-            {
-                Bubble = null;
-                NotifyInvalidated();
-            }
-        }
+            => m_App.ShowTooltip(!string.IsNullOrEmpty(title) ? title : !string.IsNullOrEmpty(Label) ? Label : Name, msg, Point.Empty, TooltipArrowPosition_e.LeftTop);
 
         /// <summary>
         /// Notifies the hosting component that this control needs to be re-rendered

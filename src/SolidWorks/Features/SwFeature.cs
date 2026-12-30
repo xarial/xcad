@@ -294,6 +294,13 @@ namespace Xarial.XCad.SolidWorks.Features
                         feat.Name = userName;
                     }
 
+                    var userDescription = Description;
+
+                    if (!string.IsNullOrEmpty(userDescription))
+                    {
+                        feat.Description = userDescription;
+                    }
+
                     var userColor = Color;
 
                     if (userColor.HasValue)
@@ -345,6 +352,32 @@ namespace Xarial.XCad.SolidWorks.Features
             }
         }
         
+        public string Description
+        {
+            get
+            {
+                if (IsCommitted)
+                {
+                    return Feature.Description;
+                }
+                else
+                {
+                    return Creator.CachedProperties.Get<string>();
+                }
+            }
+            set
+            {
+                if (IsCommitted)
+                {
+                    Feature.Description = value;
+                }
+                else
+                {
+                    Creator.CachedProperties.Set(value);
+                }
+            }
+        }
+
         public Color? Color
         {
             get

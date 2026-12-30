@@ -180,5 +180,17 @@ namespace Xarial.XCad.Inventor.Features
         public PartFeatures Features => m_Part.Part.ComponentDefinition.Features;
 
         public IXSketchBlockDefinitionRepository SketchBlockDefinitions => throw new NotImplementedException();
+
+        public IXFeature RollBack
+        {
+            get => throw new NotImplementedException();
+            set => throw new NotImplementedException();
+        }
+
+        public string TreeSearchText
+        {
+            get => throw new NotImplementedException();
+            set => throw new NotImplementedException();
+        }
     }
 }

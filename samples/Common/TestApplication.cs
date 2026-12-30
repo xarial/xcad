@@ -36,6 +36,8 @@ namespace Samples.Common
 
         public bool IsCommitted => throw new NotImplementedException();
 
+        public event Action<Xarial.XCad.Base.ITooltipSpec> TooltipShown;
+
         public event ApplicationStartingDelegate Starting;
         public event ApplicationIdleDelegate Idle;
 
@@ -79,9 +81,6 @@ namespace Samples.Common
             throw new NotImplementedException();
         }
 
-        public void ShowTooltip(Xarial.XCad.Base.ITooltipSpec spec)
-        {
-            throw new NotImplementedException();
-        }
+        public void ShowTooltip(Xarial.XCad.Base.ITooltipSpec spec) => TooltipShown?.Invoke(spec);
     }
 }

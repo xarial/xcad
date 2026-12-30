@@ -25,6 +25,6 @@ namespace Xarial.XCad.Toolkit.Blazor.Constructors
         }
 
         protected override BlazorPropertyManagerPageNumberBox Create(IGroup parentGroup, IAttributeSet atts, IMetadata[] metadata, ref int numberOfUsedIds)
-            => new BlazorPropertyManagerPageNumberBox(parentGroup, atts, metadata);
+            => new BlazorPropertyManagerPageNumberBox(m_App, parentGroup, atts, metadata);
     }
 }

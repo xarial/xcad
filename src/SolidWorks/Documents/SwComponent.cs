@@ -990,7 +990,12 @@ namespace Xarial.XCad.SolidWorks.Documents
             }
         }
 
-        internal override TFeat Get<TFeat>(IFeature feat) => m_Assm.CreateObjectFromDispatch<TFeat>(feat);
+        internal override TFeat Get<TFeat>(IFeature swFeat)
+        {
+            var feat = m_Assm.CreateObjectFromDispatch<TFeat>(swFeat);
+            feat.SetContext(m_Context);
+            return feat;
+        }
 
         public override IEnumerator<IXFeature> GetEnumerator() => new ComponentFeatureEnumerator(m_Assm, GetFirstFeature(), new Context(Component));
 

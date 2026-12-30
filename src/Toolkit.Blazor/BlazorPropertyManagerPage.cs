@@ -7,8 +7,11 @@
 
 using System;
 using System.Collections.Generic;
+using System.Drawing;
 using System.Linq;
 using Xarial.XCad.Base;
+using Xarial.XCad.Enums;
+using Xarial.XCad.Extensions;
 using Xarial.XCad.Toolkit.Blazor.Controls;
 using Xarial.XCad.UI.PropertyPage;
 using Xarial.XCad.UI.PropertyPage.Base;
@@ -95,6 +98,7 @@ namespace Xarial.XCad.Toolkit.Blazor
         private readonly BlazorPropertyManagerPageBuilder m_Builder;
         private readonly BlazorPropertyManagerPagePage m_Page;
 
+        private readonly IXApplication m_App;
         private readonly IXLogger m_Logger;
 
         /// <summary>
@@ -104,6 +108,7 @@ namespace Xarial.XCad.Toolkit.Blazor
         /// <param name="svcProvider">Services</param>
         public BlazorPropertyManagerPage(IXApplication app, IServiceProvider svcProvider)
         {
+            m_App = app;
             m_Logger = (IXLogger)svcProvider.GetService(typeof(IXLogger));
 
             m_ContextProvider = new BaseContextProvider();
@@ -159,6 +164,10 @@ namespace Xarial.XCad.Toolkit.Blazor
                 Closed?.Invoke(cancel ? PageCloseReasons_e.Cancel : PageCloseReasons_e.Okay);
 
                 m_Page.NotifyInvalidated();
+            }
+            else if (!string.IsNullOrEmpty(arg.ErrorTitle) || !string.IsNullOrEmpty(arg.ErrorMessage))
+            {
+                m_App.ShowTooltip(!string.IsNullOrEmpty(arg.ErrorTitle) ? arg.ErrorTitle : "Error", arg.ErrorMessage, Point.Empty, TooltipArrowPosition_e.LeftTop);
             }
         }
 

@@ -26,6 +26,13 @@
 
 <PropertyPageDialog TModel="SampleData" Page="m_PopupPage" />
 
+@if (m_Tooltip != null)
+{
+    <div class="demo-tooltip">
+        <BubbleRenderer @key="m_Tooltip" Title="@m_Tooltip.Title" Message="@m_Tooltip.Message" Closed="() => ShowTooltip(null)" />
+    </div>
+}
+
 @code {
 
     private readonly TestApplication m_App = new();
@@ -34,9 +41,12 @@
 
     private BlazorPropertyManagerPage<SampleData> m_PopupPage;
     private BlazorPropertyManagerPage<SampleData> m_EmbeddedPage;
+    private Xarial.XCad.Base.ITooltipSpec m_Tooltip;
 
     protected override void OnInitialized()
     {
+        m_App.TooltipShown += ShowTooltip;
+
         m_PopupPage = new BlazorPropertyManagerPage<SampleData>(m_App, Services);
         m_PopupPage.DataChanged += OnPopupChanged;
         m_PopupPage.Closing += OnPageClosing;
@@ -45,6 +55,12 @@
         m_EmbeddedPage = new BlazorPropertyManagerPage<SampleData>(m_App, Services);
         m_EmbeddedPage.DataChanged += OnEmbeddedDataChanged;
         m_EmbeddedPage.Closed += OnEmbeddedPageClosed;
+    }
+
+    private void ShowTooltip(Xarial.XCad.Base.ITooltipSpec spec)
+    {
+        m_Tooltip = spec;
+        InvokeAsync(StateHasChanged);
     }
 
     private void OpenAsPopup()
@@ -87,6 +103,7 @@
 
     public void Dispose()
     {
+        m_App.TooltipShown -= ShowTooltip;
         m_PopupPage?.Dispose();
         m_EmbeddedPage?.Dispose();
     }

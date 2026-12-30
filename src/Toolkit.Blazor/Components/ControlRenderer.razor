@@ -112,10 +112,6 @@
                 </div>
                 break;
         }
-        @if (Control is IBlazorPropertyManagerPageBubbleHost { Bubble: not null } bubbleHost)
-        {
-            <BubbleRenderer @key="bubbleHost.Bubble" Title="@bubbleHost.Bubble.Title" Message="@bubbleHost.Bubble.Message" Closed="bubbleHost.HideBubble" />
-        }
     </div>
 }
 

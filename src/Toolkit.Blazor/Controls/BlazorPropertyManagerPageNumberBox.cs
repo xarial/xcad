@@ -43,8 +43,8 @@ namespace Xarial.XCad.Toolkit.Blazor.Controls
 
         private readonly Type m_ValueType;
 
-        public BlazorPropertyManagerPageNumberBox(IGroup parentGroup, IAttributeSet atts, IMetadata[] metadata)
-            : base(parentGroup, atts, metadata)
+        public BlazorPropertyManagerPageNumberBox(IXApplication app, IGroup parentGroup, IAttributeSet atts, IMetadata[] metadata)
+            : base(app, parentGroup, atts, metadata)
         {
             m_ValueType = atts.ContextType;
             m_Text = DEFAULT_TEXT;

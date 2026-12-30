@@ -7,7 +7,18 @@
     min-width: 320px;
 }
 
+.xcad-page-header {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
 .xcad-page-title {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
     font-size: 1.1rem;
     font-weight: 600;
 }
@@ -22,14 +33,6 @@
     gap: 0.5rem;
 }
 
-.xcad-page-footer {
-    display: flex;
-    justify-content: flex-end;
-    gap: 0.5rem;
-    margin-top: 0.5rem;
-    border-top: 1px solid #ddd;
-    padding-top: 0.75rem;
-}
 
 .xcad-group {
     border: 1px solid #ccc;
@@ -241,6 +244,20 @@
     border-radius: 3px;
     background: #f2f2f2;
     cursor: pointer;
+}
+
+.xcad-page-button {
+    display: inline-flex;
+    flex: none;
+    padding: 0.3rem;
+}
+
+.xcad-page-ok {
+    color: #15803d;
+}
+
+.xcad-page-cancel {
+    color: #dc2626;
 }
 
 .xcad-button-primary {

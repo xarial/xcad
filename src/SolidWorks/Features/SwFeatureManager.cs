@@ -19,6 +19,7 @@ using Xarial.XCad.Documents;
 using Xarial.XCad.Features;
 using Xarial.XCad.Features.CustomFeature;
 using Xarial.XCad.Features.Delegates;
+using Xarial.XCad.Features.Exceptions;
 using Xarial.XCad.Sketch;
 using Xarial.XCad.SolidWorks.Documents;
 using Xarial.XCad.SolidWorks.Enums;
@@ -80,6 +81,50 @@ namespace Xarial.XCad.SolidWorks.Features
 
         public IXSketchBlockDefinitionRepository SketchBlockDefinitions { get; }
 
+        public IXFeature RollBack
+        {
+            get
+            {
+                var swFeat = GetFirstFeature().IterateFeatures(false).FirstOrDefault(f => f.IsRolledBack());
+
+                if (swFeat != null)
+                {
+                    var ownerFeat = (IFeature)swFeat.GetOwnerFeature();
+
+                    while (ownerFeat?.IsRolledBack() == true)
+                    {
+                        swFeat = ownerFeat;
+                        ownerFeat = swFeat.GetOwnerFeature();
+                    }
+
+                    var feat = Get<SwFeature>(swFeat);
+                    
+                    return feat;
+                }
+                else
+                {
+                    return null;
+                }
+            }
+            set
+            {
+                var loc = value != null
+                    ? swMoveRollbackBarTo_e.swMoveRollbackBarToBeforeFeature
+                    : swMoveRollbackBarTo_e.swMoveRollbackBarToEnd;
+
+                if (!FeatMgr.EditRollback((int)loc, value?.Name ?? ""))
+                {
+                    throw new FeatureRollBackException();
+                }
+            }
+        }
+
+        public string TreeSearchText
+        {
+            get => Document.Model.Extension.FeatureManagerFilterString ?? "";
+            set => Document.Model.Extension.FeatureManagerFilterString = value ?? "";
+        }
+
         private readonly SwApplication m_App;
 
         protected readonly Context m_Context;
@@ -90,8 +135,12 @@ namespace Xarial.XCad.SolidWorks.Features
 
         protected readonly RepositoryHelper<IXFeature> m_RepoHelper;
 
-        internal virtual TFeat Get<TFeat>(IFeature feat) where TFeat : SwFeature
-            => Document.CreateObjectFromDispatch<TFeat>(feat);
+        internal virtual TFeat Get<TFeat>(IFeature swFeat) where TFeat : SwFeature
+        {
+            var feat = Document.CreateObjectFromDispatch<TFeat>(swFeat);
+            feat.SetContext(m_Context);
+            return feat;
+        }
 
         internal SwFeatureManager(SwDocument doc, SwApplication app, Context context)
         {

@@ -31,7 +31,7 @@ namespace Xarial.XCad.Toolkit.Blazor.Controls
 
         internal BlazorPropertyManagerPageSelectionBox(IXApplication app, IReadOnlyList<SelectionBoxHandler> pageBoxes,
             IGroup parentGroup, IAttributeSet atts, IMetadata[] metadata)
-            : base(parentGroup, atts, metadata)
+            : base(app, parentGroup, atts, metadata)
         {
             Handler = new SelectionBoxHandler(app, this, pageBoxes, atts);
         }
@@ -68,7 +68,9 @@ namespace Xarial.XCad.Toolkit.Blazor.Controls
 
         void IBlazorPropertyManagerPageStateHandler.OnPageClosed() => Handler.Close();
 
-        void ISelectionBoxControl.HideTooltip() => HideBubble();
+        void ISelectionBoxControl.HideTooltip()
+        {
+        }
 
         void ISelectionBoxControl.OnContentChanged() => NotifyInvalidated();
 

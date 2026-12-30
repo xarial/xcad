@@ -9,6 +9,7 @@ using System;
 using Xarial.XCad.Base;
 using Xarial.XCad.Features.CustomFeature;
 using Xarial.XCad.Features.Delegates;
+using Xarial.XCad.Features.Exceptions;
 using Xarial.XCad.Sketch;
 
 namespace Xarial.XCad.Features
@@ -27,6 +28,19 @@ namespace Xarial.XCad.Features
         /// Collection of sketch block definitions
         /// </summary>
         IXSketchBlockDefinitionRepository SketchBlockDefinitions { get; }
+
+        /// <summary>
+        /// First feature after the rollback bar or null if the rollback bar is at the end of the feature tree
+        /// </summary>
+        /// <remarks>Set the feature to move the rollback bar before this feature. Set null to roll forward to the end</remarks>
+        /// <exception cref="FeatureRollBackException"/>
+        IXFeature RollBack { get; set; }
+
+        /// <summary>
+        /// Text typed in the search box of the feature tree or empty string if all features are displayed
+        /// </summary>
+        /// <remarks>Only hides the features in the tree, all features are still returned by this repository</remarks>
+        string TreeSearchText { get; set; }
 
         /// <summary>
         /// Starts a custom feature insertion process with built-in editor for the property page

@@ -1025,6 +1025,13 @@ namespace SwAddInExample
 
         private void Custom()
         {
+            var doc = Application.Documents.Active;
+
+            var rollback = doc.Features.RollBack;
+
+            rollback = doc.Features["RB"];
+
+            doc.Features.RollBack = rollback;
         }
 
         private void HandleAddEvents()
