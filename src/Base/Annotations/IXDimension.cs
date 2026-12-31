@@ -29,6 +29,11 @@ namespace Xarial.XCad.Annotations
         /// Dimension value in the system units
         /// </summary>
         double Value { get; set; }
+
+        /// <summary>
+        /// Entities this dimension is attached to
+        /// </summary>
+        IXSelObject[] Entities { get; set; }
     }
 
     /// <summary>

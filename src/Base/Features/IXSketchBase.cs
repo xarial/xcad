@@ -6,6 +6,7 @@
 //*********************************************************************
 
 using Xarial.XCad.Sketch;
+using Xarial.XCad.Sketch.Relations;
 
 namespace Xarial.XCad.Features
 {
@@ -18,6 +19,11 @@ namespace Xarial.XCad.Features
         /// List of sketch entitites (segments and points)
         /// </summary>
         IXSketchEntityRepository Entities { get; }
+
+        /// <summary>
+        /// Relations between the entities of this sketch
+        /// </summary>
+        IXSketchRelationRepository Relations { get; }
 
         /// <summary>
         /// Manages the blank state (hidden/visible) of the sketch

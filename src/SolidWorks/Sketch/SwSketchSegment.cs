@@ -167,7 +167,31 @@ namespace Xarial.XCad.SolidWorks.Sketch
         public abstract IXSketchPoint StartPoint { get; }
         public abstract IXSketchPoint EndPoint { get; }
 
-        public bool IsConstruction => Segment.ConstructionGeometry;
+        public bool IsConstruction
+        {
+            get
+            {
+                if (IsCommitted)
+                {
+                    return Segment.ConstructionGeometry;
+                }
+                else
+                {
+                    return m_Creator.CachedProperties.Get<bool>();
+                }
+            }
+            set
+            {
+                if (IsCommitted)
+                {
+                    Segment.ConstructionGeometry = value;
+                }
+                else
+                {
+                    m_Creator.CachedProperties.Set(value);
+                }
+            }
+        }
 
         public override IXSketchBase OwnerSketch => m_OwnerSketch;
 
@@ -203,6 +227,11 @@ namespace Xarial.XCad.SolidWorks.Sketch
                 if (seg != null)
                 {
                     SetColor(seg, m_Creator.CachedProperties.Get<Color?>(nameof(Color)));
+
+                    if (m_Creator.CachedProperties.Get<bool>(nameof(IsConstruction)))
+                    {
+                        seg.ConstructionGeometry = true;
+                    }
 
                     SetOwnerSketch(seg);
 

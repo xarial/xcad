@@ -37,7 +37,7 @@ namespace Xarial.XCad.Toolkit.PageBuilder.Controls
         /// <summary>
         /// True if the objects picked by the user are added to this box
         /// </summary>
-        public bool IsActive => m_IsOpen && ReferenceEquals(m_Host.Active, this);
+        public bool IsActive => m_IsSelecting && ReferenceEquals(m_Host.Active, this);
 
         /// <summary>
         /// Value of the property bound to this box
@@ -54,6 +54,7 @@ namespace Xarial.XCad.Toolkit.PageBuilder.Controls
         private readonly bool m_IsMultiple;
 
         private bool m_IsOpen;
+        private bool m_IsSelecting;
         private bool m_HasMissingItems;
         private IReadOnlyList<IXSelObject> m_ValueItems;
         private IReadOnlyList<KeyValuePair<IXSelObject, string>> m_CustomTexts;
@@ -93,19 +94,41 @@ namespace Xarial.XCad.Toolkit.PageBuilder.Controls
         /// </summary>
         public void Open()
         {
-            if (!m_IsOpen)
-            {
-                m_IsOpen = true;
-                m_Host.Open(this);
-            }
+            m_IsOpen = true;
 
             m_Control.HideTooltip();
-            m_Host.Select(Items);
+            UpdateState();
             ReportMissingItems();
+        }
 
-            if (m_Options.Focused || m_Host.Active == null || !IsSamePage(m_Host.Active))
+        /// <summary>
+        /// Starts or stops the selection after the enabled or visible state of the control is changed
+        /// </summary>
+        /// <remarks>Objects of the hidden or disabled box are not selected in the document. If there is no other box, picked objects are selected as usual</remarks>
+        public void UpdateState()
+        {
+            var isSelecting = m_IsOpen && m_Control.Enabled && m_Control.Visible;
+
+            if (isSelecting != m_IsSelecting)
             {
-                Focus();
+                m_IsSelecting = isSelecting;
+
+                if (isSelecting)
+                {
+                    m_Host.Open(this);
+                    m_Host.Select(Items);
+
+                    if (m_Options.Focused || m_Host.Active == null || !IsSamePage(m_Host.Active))
+                    {
+                        Focus();
+                    }
+                }
+                else
+                {
+                    m_Host.Close(this);
+                }
+
+                NotifyContentChanged();
             }
         }
 
@@ -117,7 +140,7 @@ namespace Xarial.XCad.Toolkit.PageBuilder.Controls
             if (m_IsOpen)
             {
                 m_IsOpen = false;
-                m_Host.Close(this);
+                UpdateState();
 
                 Value = null;
                 Items = Array.Empty<IXSelObject>();
@@ -155,7 +178,7 @@ namespace Xarial.XCad.Toolkit.PageBuilder.Controls
         /// </summary>
         public void Focus()
         {
-            if (m_IsOpen && m_Control.Enabled && m_Control.Visible)
+            if (m_IsSelecting)
             {
                 m_Host.Activate(this);
             }
@@ -199,7 +222,7 @@ namespace Xarial.XCad.Toolkit.PageBuilder.Controls
         {
             var obj = FindSupported(selObject, relatedObjects);
 
-            if (obj != null && m_Control.Enabled && m_Control.Visible)
+            if (obj != null)
             {
                 if (Contains(obj) && !(m_IsMultiple && m_Options.AllowDuplicateEntity))
                 {
@@ -263,7 +286,7 @@ namespace Xarial.XCad.Toolkit.PageBuilder.Controls
 
             Items = items;
 
-            if (m_IsOpen)
+            if (m_IsSelecting)
             {
                 m_Host.Select(items);
                 m_Host.Deselect(previous);

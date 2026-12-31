@@ -22,9 +22,9 @@ namespace Xarial.XCad.Sketch
         IXCurve Definition { get; }
 
         /// <summary>
-        /// Identifies if this sketch segment is construction geometry
+        /// Gets or sets if this sketch segment is construction geometry
         /// </summary>
-        bool IsConstruction { get; }
+        bool IsConstruction { get; set; }
 
         /// <summary>
         /// Start sketch point of this sketch segment

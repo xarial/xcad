@@ -161,7 +161,7 @@ namespace Xarial.XCad.Geometry.Structures
         {
             var planeNormal = plane.Normal.Normalize();
 
-            var planeDist = plane.GetDistance(new Point(0, 0, 0));
+            var planeDist = -planeNormal.Dot(plane.Point.ToVector());
 
             var a = planeNormal.X;
             var b = planeNormal.Y;

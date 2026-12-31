@@ -13,6 +13,7 @@ using System.ComponentModel;
 using System.Threading;
 using Xarial.XCad.Features;
 using Xarial.XCad.Sketch;
+using Xarial.XCad.Sketch.Relations;
 using Xarial.XCad.SolidWorks.Documents;
 using Xarial.XCad.SolidWorks.Sketch;
 using Xarial.XCad.SolidWorks.Utils;
@@ -144,6 +145,8 @@ namespace Xarial.XCad.SolidWorks.Features
         }
 
         public IXSketchEntityRepository Entities => m_SwEntsColl;
+
+        public IXSketchRelationRepository Relations => throw new NotSupportedException();
 
         protected override IFeature InsertFeature(CancellationToken cancellationToken)
         {

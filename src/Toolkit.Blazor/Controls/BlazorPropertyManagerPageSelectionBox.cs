@@ -27,6 +27,28 @@ namespace Xarial.XCad.Toolkit.Blazor.Controls
         /// <inheritdoc cref="SelectionBoxHandler.IsActive"/>
         public bool IsActive => Handler.IsActive;
 
+        /// <inheritdoc/>
+        public override bool Enabled
+        {
+            get => base.Enabled;
+            set
+            {
+                base.Enabled = value;
+                Handler.UpdateState();
+            }
+        }
+
+        /// <inheritdoc/>
+        public override bool Visible
+        {
+            get => base.Visible;
+            set
+            {
+                base.Visible = value;
+                Handler.UpdateState();
+            }
+        }
+
         internal SelectionBoxHandler Handler { get; }
 
         internal BlazorPropertyManagerPageSelectionBox(IXApplication app, IReadOnlyList<SelectionBoxHandler> pageBoxes,

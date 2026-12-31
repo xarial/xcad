@@ -44,6 +44,26 @@ namespace Xarial.XCad.Toolkit.Windows.UI.PropertyPage.Toolkit.Controls
 
         public ICommand FocusCommand { get; }
 
+        public override bool Enabled
+        {
+            get => base.Enabled;
+            set
+            {
+                base.Enabled = value;
+                Handler.UpdateState();
+            }
+        }
+
+        public override bool Visible
+        {
+            get => base.Visible;
+            set
+            {
+                base.Visible = value;
+                Handler.UpdateState();
+            }
+        }
+
         internal SelectionBoxHandler Handler { get; }
 
         protected override event ControlValueChangedDelegate<object> ValueChanged;

@@ -198,10 +198,10 @@ namespace Xarial.XCad.Toolkit.PageBuilder.Internal
 
         private void OnSubmitSelection(IXDocument doc, IXSelObject selObject, SubmitSelectionArguments args)
         {
-            if (!args.Cancel)
+            if (!args.Cancel && Active != null)
             {
                 args.Cancel = true;
-                Active?.Submit(selObject, args.RelatedObjects);
+                Active.Submit(selObject, args.RelatedObjects);
                 SelectObjects(doc);
             }
         }

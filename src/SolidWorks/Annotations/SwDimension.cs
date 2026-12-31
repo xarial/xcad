@@ -100,6 +100,12 @@ namespace Xarial.XCad.SolidWorks.Annotations
             set => SetValue(value);
         }
 
+        public IXSelObject[] Entities
+        {
+            get => throw new NotSupportedException();
+            set => throw new NotSupportedException();
+        }
+
         public override object Dispatch => DisplayDimension;
 
         protected Context m_Context;

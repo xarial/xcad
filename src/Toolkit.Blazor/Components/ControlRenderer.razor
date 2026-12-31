@@ -37,9 +37,13 @@
                         <input type="text" inputmode="decimal"
                                class="xcad-input xcad-numberbox-input @(numberBox.IsInvalid ? "xcad-input-invalid" : "")"
                                disabled="@(!numberBox.Enabled)"
-                               title="@(numberBox.IsInvalid ? "Enter a numeric value" : numberBox.Tooltip)"
+                               title="@(numberBox.IsInvalid ? "Enter a valid value" : numberBox.Tooltip)"
                                value="@numberBox.Text"
                                @oninput="e => numberBox.SetTextFromUi(e.Value as string)" />
+                        @if (!string.IsNullOrEmpty(numberBox.Unit))
+                        {
+                            <span class="xcad-numberbox-unit">@numberBox.Unit</span>
+                        }
                         <div class="xcad-numberbox-spinner">
                             <button type="button" class="xcad-numberbox-spinner-btn" tabindex="-1"
                                     disabled="@(!numberBox.Enabled)" @onclick="numberBox.Increment">
